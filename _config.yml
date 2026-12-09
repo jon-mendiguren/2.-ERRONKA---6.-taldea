@@ -1,0 +1,10 @@
+title: Bigarrengo Erronka
+theme: minima
+
+header_pages:
+  - doc/README.md
+  - doc/Datu Baseak.md
+  - doc/Digitalizazioa.md
+  - doc/Markatzeko Lengoaiak.md
+  - doc/Sareak.md
+  - doc/Sistema Eragileak.md
