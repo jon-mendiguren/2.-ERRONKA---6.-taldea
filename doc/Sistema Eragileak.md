@@ -1,4 +1,5 @@
 ---
 layout: page
-title: Sistema Eragileak
+title: Sistemak
 ---
+# Sistema eragileak ezartzea
