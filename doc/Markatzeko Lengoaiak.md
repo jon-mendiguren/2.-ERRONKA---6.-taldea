@@ -3,4 +3,4 @@ layout: page
 title: Markatze Lengoaiak
 ---
 
-# Web Orriaren Garapena - Proiektuaren Dokumentazioa
+# Web Orriaren Garapena 
