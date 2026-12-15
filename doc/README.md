@@ -1,5 +1,3 @@
-# Erronka
-
 # Dokumentazio Webgunea
 
 Ongi etorri gure **2. Erronkako** dokumentazio-orrialde nagusira.
