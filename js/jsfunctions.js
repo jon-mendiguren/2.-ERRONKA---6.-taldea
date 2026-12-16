@@ -1,3 +1,4 @@
+function kalkulatuPrezioa() {
 var plana
 var hilabeteak
 var prezioa
@@ -23,3 +24,4 @@ if (plana == 1) {
 
 var totala = prezioa * hilabeteak;
 alert("Zure planaren prezioa: " + totala + "€ izango da.");
+}
