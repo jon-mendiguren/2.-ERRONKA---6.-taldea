@@ -4,8 +4,8 @@ function filmaAlokatu() {
 
   x = Number(prompt("Sartu filmaren alokairu egun kopurua:"));
 
-  if (!Number.isInteger(x) || x <= 0) {
-    alert("Mesedez, sartu zenbaki oso positibo bat.");
+    if (x <= 0) {
+    alert("Ezinezkoa da egun negatibo edo zero bat izatea. Mesedez, sartu zenbaki positibo bat.");
     return;
   }
 
@@ -19,8 +19,8 @@ function telesailaAlokatu() {
 
   x = Number(prompt("Sartu telesailaren alokairu egun kopurua:"));
 
-  if (!Number.isInteger(x) || x <= 0) {
-    alert("Mesedez, sartu zenbaki oso positibo bat.");
+    if (x <= 0) {
+    alert("Ezinezkoa da egun negatibo edo zero bat izatea. Mesedez, sartu zenbaki positibo bat.");
     return;
   }
 
