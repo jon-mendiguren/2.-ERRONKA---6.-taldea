@@ -3,7 +3,7 @@ var plana
 var hilabeteak
 var prezioa
 
-plana = prompt("Ezarri zure plana:");
+plana = prompt("Ezarri zure plana (1, 2, 3 edo 4):");
 hilabeteak = prompt("Ezarri nahi diren hilabeteak: ");
 
 if (hilabeteak <= 0) {
