@@ -13,9 +13,9 @@ if (hilabeteak <= 0) {
 if (plana == 1) {
   prezioa = 5;
 } else if (plana == 2) {
-  prezioa = 12;
-} else if (plana == 3) {
   prezioa = 10;
+} else if (plana == 3) {
+  prezioa = 15;
 } else if (plana == 4) {
   prezioa = 20;
 } else {
