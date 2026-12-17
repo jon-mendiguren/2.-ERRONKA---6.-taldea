@@ -22,7 +22,8 @@ function telesailaAlokatu() {
   if (!Number.isInteger(x) || x <= 0) {
     alert("Mesedez, sartu zenbaki oso positibo bat.");
     return;
-
+  }
+  
   totala = x + 2;
   alert("Telesailaren alokairuaren prezioa: " + totala + "€ izango da.");
 }
