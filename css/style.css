@@ -39,7 +39,6 @@ nav a {
     border: 2px solid black;
     padding: 15px;
     width: 45%;
-    box-sizing: border-box;
     text-align: center;
 
 }
