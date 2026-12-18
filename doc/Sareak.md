@@ -74,6 +74,8 @@ Erronkak eskatzen duen bezala, **MikroTik (R3)** da NAT egingo duen router bakar
 
 Bigarren routerra (**R2**) konfiguratzeko, DD-WRT firmwarea duen Linksys bat erabili dugu.
 
+![MikroTik NAT Action](../imgdoc/linksys2.jpg)
+
 ### 3.1. LAN, WAN eta DHCP (`Setup > Basic Setup`)
 Lehenik eta behin LAN-a konfiguratu dugu (`192.168.53.158/27`). Ondoren, konfigurazioarekin jarraitzeko, ordenagailuari IP estatikoa jarri diogu sare berberean (`IP: 192.168.53.150`, `Maskara: 255.255.255.224`, `Gateway: 192.168.53.158`, `DNS: 8.8.8.8`).
 
@@ -96,6 +98,8 @@ Sare ezberdinen arteko trafikoa eta `ping` eskaerak ez blokeatzeko, **SPI Firewa
 ## 4. R1 Routerraren konfigurazioa (Linksys DD-WRT)
 
 Azkenik, **R1** routerra konfiguratu dugu beste Linksys DD-WRT batekin.
+
+![MikroTik NAT Action](../imgdoc/linksys1.jpg)
 
 ### 4.1. LAN, WAN eta DHCP (`Setup > Basic Setup`)
 * **WAN (Static IP):** `192.168.53.130` (`255.255.255.224`), Gateway: `192.168.53.158`, DNS: `8.8.8.8` / `1.1.1.1`.
