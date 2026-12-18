@@ -70,27 +70,4 @@ Webgunearen interaktibitatea eta kalkuluak egiteko **JavaScript** erabili dugu b
 
 ### 2.5. Fitxategien Antolaketa
 
-```text
-2.-ERRONKA---6.-taldea/
-
-├── index.html
-
-├── orria1.html
-
-├── orria2.html
-
-├── orria3.html
-
-├── orria4.html
-
-├── css/
-
-│   └── style.css
-
-├── js/
-
-│   ├── jsfunctions.js
-
-│   └── jasfunctions2.js
-
-└── img/
+![taula](../imgdoc/taulaweb.png)
