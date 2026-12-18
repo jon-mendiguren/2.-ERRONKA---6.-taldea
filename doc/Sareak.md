@@ -9,9 +9,18 @@ title: Sareak
 ![Sarearen eta routerren eskema](../imgdoc/ipkalkulua.png)
 
 **-Web zerbitzaria (ISARD) gelako sarean joango da "192.168.70.104" IP-arekin.**
+
 **Gero, Windows-Serverra eta bere bezeorak IT Sarean joango dira (R1 SAREAN)**
+
 **Windows-Serverran IP-a:"192.168.53.10"**
-**Hiru bezeroak:"192.168.53.21", "192.168.53.22" eta "192.168.53.23"**
+
+**Hiru bezeroak:**
+
+**Lehen bezeroa:"192.168.53.21"**
+
+**Bigarren bezeroa:"192.168.53.22"**
+
+**Hirugarren bezeroa:"192.168.53.23"**
 
 ## Laburpena
 
