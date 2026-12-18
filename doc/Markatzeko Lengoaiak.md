@@ -9,7 +9,7 @@ title: Markatze Lengoaiak
 
 Proiektu honetan **UDG PLATFORM** streaming-plataformaren webgunea garatu dugu **HTML**, **CSS** eta **JavaScript** erabiliz, inolako framework edo liburutegi gehigarririk gabe. Webguneak 5 HTML orri, estilo-orri zentral bat (`css/style.css`) eta bi JavaScript fitxategi (`js/jsfunctions.js` eta `js/jasfunctions2.js`) ditu.
 
-![udgplatform](../imgdoc/udgwebarg.png)
+![udgplatform](../imgdoc/markatze/udgwebarg.png)
 
 ---
 
@@ -70,4 +70,4 @@ Webgunearen interaktibitatea eta kalkuluak egiteko **JavaScript** erabili dugu b
 
 ### 2.5. Fitxategien Antolaketa
 
-![taula](../imgdoc/taulaweb.png)
+![taula](../imgdoc/markatze/taulaweb.png)
