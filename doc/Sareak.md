@@ -6,63 +6,7 @@ title: Sareak
 
 ## 1. Sarearen IP banaketa
 
-**Hasierako sarea:** `192.168.53.0`
-
-**Sortu sareak:**
-- **IT sarea:** 100 ekipo
-- **Bezeroen sarea:** 20 ekipo
-- **Inprimagailuen sarea:** 10 ekipo
-
-## Kalkuluak
-
-- **100 ekipo** $\rightarrow 2^7$
-- **20 ekipo** $\rightarrow 2^5$
-- **10 ekipo** $\rightarrow 2^4$
-
-### 1. IT sarea (100 ekipo)
-
-$$2^7 \rightarrow 11111111.11111111.11111111.10000000 \rightarrow 255.255.255.128$$
-
-$$192.168.53.0 \;/\; 255.255.255.128 \rightarrow \mathbf{192.168.53.0/25}$$
-
-- **Hasiera:** `192.168.53.0/25`
-- **Amaiera:** `192.168.53.127/25`
-
-**Broadcast:**
-```text
-192.168.53.0/25 -> 192.168.53.0|0000000
-                   192.168.53.0|1111111 -> 192.168.53.127
-```
-
-### 2. Bezeroen sarea (20 ekipo)
-
-$$2^5 \rightarrow 11111111.11111111.11111111.11100000 \rightarrow 255.255.255.224$$
-
-$$192.168.53.128 \;/\; 255.255.255.224 \rightarrow \mathbf{192.168.53.128/27}$$
-
-- **Hasiera:** `192.168.53.128/27`
-- **Amaiera:** `192.168.53.159/27`
-
-**Broadcast:**
-```text
-192.168.53.128/27 -> 192.168.53.100|00000
-                     192.168.53.100|11111 -> 192.168.53.159/27
-```
-
-### 3. Inprimagailuen sarea (10 ekipo)
-
-$$2^4 \rightarrow 11111111.11111111.11111111.11110000 \rightarrow 255.255.255.240$$
-
-$$192.168.53.160 \;/\; 255.255.255.240 \rightarrow \mathbf{192.168.53.160/28}$$
-
-- **Hasiera:** `192.168.53.160/28`
-- **Amaiera:** `192.168.53.175/28`
-
-**Broadcast:**
-```text
-192.168.53.160/28 -> 192.168.53.1010|0000
-                     192.168.53.1010|1111 -> 192.168.53.175/28
-```
+![Sarearen eta routerren eskema](../imgdoc/ipkalkulua.png)
 
 ## Laburpena
 
