@@ -24,6 +24,17 @@ Hurrengo urratsean, zerbitzarian RAID 5 sistema bat ezartzeko beharrezkoak diren
 
 ![4. irudia](imgdoc/sistemak/irudia-4.png)
 
+Diskoen sorrerari amaiera emateko, babeskopiak eta WSUS eguneratzeak gordetzeko beste disko birtual bat gehitu diogu zerbitzariari. 50,00 GB-ko tamaina eman zaio VDI formatuan.
+
+![5. irudia](imgdoc/sistemak/irudia-5.png)
+
+Biltegiratze-unitate guztiak sortu ondoren, makina birtualaren SATA kontrolagailura konektatu dira, hasierako instalaziorako eta geroko konfigurazioetarako prest gera daitezen. Azken egitura horrela geratu da:
+
+![6. irudia](imgdoc/sistemak/irudia-6.png)
+
+
+
+
 
 
 
