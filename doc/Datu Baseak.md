@@ -3,30 +3,18 @@ layout: page
 title: Datu-Baseak
 ---
 # Datu baseak - Proiektuaren Dokumentazioa
-# Database Documentation — UDG_Platform
+
 # Database Documentation — UDG_Platform
 
 We will be using our previous database for this new project.
 
-## Table of Contents
-
-- [E/R Diagram](#er-diagram)
-- [3NF Normalized Relational Model](#3nf-normalized-relational-model)
-- [MariaDB Implementation (CREATE TABLE)](#mariadb-implementation-create-table)
-- [Foreign Keys](#foreign-keys)
-- [Populating the Database (AI Prompt)](#populating-the-database-ai-prompt)
-- [Database Restrictions](#database-restrictions)
-- [Queries](#queries)
-- [Connect to Our Database from Another Computer](#connect-to-our-database-from-another-computer)
-- [Transactions](#transactions)
-- [Testing DELETE CASCADE and RESTRICT](#testing-delete-cascade-and-restrict)
 
 ---
 
 ## E/R Diagram
 
 This is our previous E/R diagram.
-
+![Er diagram](.../imgdoc/Datu baseak (2 erronka)/Er diagram.png)
 ---
 
 ## 3NF Normalized Relational Model
