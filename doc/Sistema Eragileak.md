@@ -331,15 +331,13 @@ Hauxe izan da 3 makineri aplikatu izan zaien konfigurazioa, bakoitzari dagokion 
 
 ![Imagen image_065.png](../imgdoc/sistemak/image_064.png)
 
-Gainera, gure sarera konektatu ahal izateko, sareko konfigurazioan “Adaptador puente” aukeratu dugu.
-
 ![Imagen image_066.png](../imgdoc/sistemak/image_065.png)
+
+Gainera, gure sarera konektatu ahal izateko, sareko konfigurazioan “Adaptador puente” aukeratu dugu.
 
 ![Imagen image_067.png](../imgdoc/sistemak/image_066.png)
 
-![Imagen image_068.png](../imgdoc/sistemak/image_067.png)
-
-Hiru bezeroak kofiguratu ostean, bezero eta IP finkoak ezarri dizkiogu bakoitzari eta domeinura sartu ditugu:
+Hiru bezeroak kofiguratu eta instalatu ostean, bezero eta IP finkoak ezarri dizkiogu bakoitzari eta domeinura sartu ditugu:
 
 | MAKINA | ERABILTZAILEA | IP |
 | --- | --- | --- |
@@ -349,114 +347,132 @@ Hiru bezeroak kofiguratu ostean, bezero eta IP finkoak ezarri dizkiogu bakoitzar
 
 Lehenengo bezeroan, lehendabizi IP finkoa jarri diogu gure azpisarean:
 
-![Imagen image_069.png](../imgdoc/sistemak/image_068.png)
-
 Ondoren domeinura sartu dugu:
 
 ![Imagen image_070.png](../imgdoc/sistemak/image_069.png)
 
 ### 1. Bezeroa: Markel Zatika (markel — Zuzendaritza)
 
-Zuzendaritza eta Publikoa karpetak (Baimenduta - RW):
-Irudian ikusten den bezala, markel erabiltzaileak (TG_Zuzendaritza eta TG_Langileak_UDG taldeen bidez) Zuzendaritza eta Publikoa karpetetara sartzeko eta fitxategiak sortu/aldatzeko baimena du (DL_Karpeta_Zuzendaritza_RW eta DL_Karpeta_Publikoa_RW).
+Lehenengo bezeroan, lehendabizi IP finkoa jarri diogu:
 
-Marketing karpeta (Irakurketa soilik - RO):
-markel erabiltzaileak Marketing karpetako edukiak ikus ditzake, baina fitxategi berri bat sortzen edo aldatzen saiatzean sistemak sarbidea ukatzen dio (DL_Karpeta_Marketing_RO taldeak irakurtzeko baimena soilik duelako).
+![Imagen image_070.png](../imgdoc/sistemak/image_069.png)
 
-IT karpeta (Ukatuta):
-Segurtasun-arrazoiengatik (gutxieneko pribilegioaren printzipioa), Zuzendaritza sailak ez du baimenik IT karpetan sartzeko, eta irudian errorea/ukapena agertzen da.
+Ondoren domeinura sartu dugu:
 
 ![Imagen image_071.png](../imgdoc/sistemak/image_070.png)
 
-![Imagen image_072.png](../imgdoc/sistemak/image_071.png)
+**Zuzendaritza eta Publikoa karpetak (Baimenduta - RW):**
 
-![Imagen image_073.png](../imgdoc/sistemak/image_072.png)
-
-![Imagen image_074.png](../imgdoc/sistemak/image_073.png)
-
-![Imagen image_075.png](../imgdoc/sistemak/image_074.png)
-
-![Imagen image_076.png](../imgdoc/sistemak/image_075.png)
-
-Bigarren bezeroarekn berdina egin dugu, IP finkoa ezarri diogu eta domeinura sartu dugu
+Irudian ikusten den bezala, markel erabiltzaileak (TG_Zuzendaritza eta TG_Langileak_UDG taldeen bidez) Zuzendaritza eta Publikoa karpetetara sartzeko eta fitxategiak sortu/aldatzeko baimena du (DL_Karpeta_Zuzendaritza_RW eta DL_Karpeta_Publikoa_RW).
 
 ![Imagen image_077.png](../imgdoc/sistemak/image_076.png)
+![Imagen image_076.png](../imgdoc/sistemak/image_075.png)
 
-![Imagen image_078.png](../imgdoc/sistemak/image_077.png)
+
+**Marketing karpeta (Irakurketa soilik - RO):**
+
+markel erabiltzaileak Marketing karpetako edukiak ikus ditzake, baina fitxategi berri bat sortzen edo aldatzen saiatzean sistemak sarbidea ukatzen dio (DL_Karpeta_Marketing_RO taldeak irakurtzeko baimena soilik duelako).
+
+![Imagen image_074.png](../imgdoc/sistemak/image_073.png)
+![Imagen image_075.png](../imgdoc/sistemak/image_074.png)
+
+**IT karpeta (Ukatuta):**
+
+Segurtasun-arrazoiengatik (gutxieneko pribilegioaren printzipioa), Zuzendaritza sailak ez du baimenik IT karpetan sartzeko, eta irudian errorea/ukapena agertzen da.
+
+
+![Imagen image_072.png](../imgdoc/sistemak/image_071.png)
 
 ### 2. Bezeroa: Jon Mendiguren (jon — Marketing)
 
-Marketing eta Publikoa karpetak (Baimenduta - RW):
-jon erabiltzaileak arazorik gabe atzitzen ditu Marketing eta Publikoa karpetak, eta bertan fitxategiak sortzeko eta editatzeko baimen osoa du (DL_Karpeta_Marketing_RW eta DL_Karpeta_Publikoa_RW).
+Bigarren bezeroarekn berdina egin dugu, IP finkoa ezarri diogu eta domeinura sartu dugu.
 
-Zuzendaritza eta IT karpetak (Ukatuta):
-Beste sailetako informazioa babesteko, jon erabiltzaileak ezin du Zuzendaritza ezta IT karpetetan sartu; NTFS baimenek sarbidea blokeatzen diote eta ukapen-mezua bistaratzen da.
-
+![Imagen image_078.png](../imgdoc/sistemak/image_077.png)
 ![Imagen image_079.png](../imgdoc/sistemak/image_078.png)
 
-![Imagen image_080.png](../imgdoc/sistemak/image_079.png)
 
+**Marketing eta Publikoa karpetak (Baimenduta - RW):**
+
+jon erabiltzaileak arazorik gabe atzitzen ditu Marketing eta Publikoa karpetak, eta bertan fitxategiak sortzeko eta editatzeko baimen osoa du (DL_Karpeta_Marketing_RW eta DL_Karpeta_Publikoa_RW).
+
+![Imagen image_080.png](../imgdoc/sistemak/image_079.png)
 ![Imagen image_081.png](../imgdoc/sistemak/image_080.png)
+
+
+**Zuzendaritza eta IT karpetak (Ukatuta):**
+
+Beste sailetako informazioa babesteko, jon erabiltzaileak ezin du Zuzendaritza ezta IT karpetetan sartu; NTFS baimenek sarbidea blokeatzen diote eta ukapen-mezua bistaratzen da.
+
 
 ![Imagen image_082.png](../imgdoc/sistemak/image_081.png)
 
-![Imagen image_083.png](../imgdoc/sistemak/image_082.png)
-
-![Imagen image_084.png](../imgdoc/sistemak/image_083.png)
-
-Bukatzeko, hirugarren bezeroarekin beste bien berbera egin dugu. IP finkoa ezarri, izena aldatu eta domeinura sartu.
-
 ![Imagen image_085.png](../imgdoc/sistemak/image_084.png)
 
-![Imagen image_086.png](../imgdoc/sistemak/image_085.png)
 
 ### 3. Bezeroa: Samir El Ouafi (Samir — IT)
 
-IT eta Publikoa karpetak (Baimenduta - RW):
-Samir erabiltzaileak IT eta Publikoa karpetetara sartu eta fitxategiak sortzeko/aldatzeko baimena du (DL_Karpeta_IT_RW eta DL_Karpeta_Publikoa_RW).
+Bukatzeko, hirugarren bezeroarekin beste bien berbera egin dugu. IP finkoa ezarri, izena aldatu eta domeinura sartu.
 
-Zuzendaritza eta Marketing karpetak (Ukatuta):
-AGDLP eredua jarraituz, Samir (TG_IT) ez da Zuzendaritza edo Marketing taldeetako kidea; beraz, karpeta horietara sartzen saiatzean sistemak sarbidea ukatzen dio.
-
+![Imagen image_086.png](../imgdoc/sistemak/image_085.png)
 ![Imagen image_087.png](../imgdoc/sistemak/image_086.png)
 
+
+**IT eta Publikoa karpetak (Baimenduta - RW):**
+
+Samir erabiltzaileak IT eta Publikoa karpetetara sartu eta fitxategiak sortzeko/aldatzeko baimena du (DL_Karpeta_IT_RW eta DL_Karpeta_Publikoa_RW).
+
 ![Imagen image_088.png](../imgdoc/sistemak/image_087.png)
-
-![Imagen image_089.png](../imgdoc/sistemak/image_088.png)
-
 ![Imagen image_090.png](../imgdoc/sistemak/image_089.png)
 
-Hiru bezeroak domeinuan sartuta eta beraien baimenak komprobatuta ditugu orain. Orain, gure domeinuko zerbitzarian 3 gailu berri atera direla antzeman dezakegu, hauek gure domeinu barnean sartu ditugu.
 
+
+**Zuzendaritza eta Marketing karpetak (Ukatuta):**
+
+AGDLP eredua jarraituz, Samir (TG_IT) ez da Zuzendaritza edo Marketing taldeetako kidea; beraz, karpeta horietara sartzen saiatzean sistemak sarbidea ukatzen dio.
+
+
+![Imagen image_089.png](../imgdoc/sistemak/image_088.png)
 ![Imagen image_091.png](../imgdoc/sistemak/image_090.png)
+
+
+
+Hiru bezeroak domeinuan sartuta eta beraien baimenak komprobatuta ditugu. Orain, gure domeinuko zerbitzarian 3 gailu berri atera direla antzeman dezakegu, hauek gure domeinu barnean sartu ditugu.
+
+![Imagen image_092.png](../imgdoc/sistemak/image_091.png)
+
+## Talde Politikak (GPO):
 
 Domeinuko erabiltzaileen eta ekipoen kudeaketa zentralizatzeko eta segurtasuna indartzeko, hiru Talde Politika (GPO) sortu eta lotu dira UDG.local domeinuko Antolakuntza-Unitateetan (UA). Horrela, baimen-murrizketak eta sareko baliabideen konfigurazioa modu automatikoan aplikatzen zaizkie dagokien saileko erabiltzaileei, banan-banan konfiguratu beharrik gabe.
 
 Enpresaren irudi korporatiboa bateratzeko, Talde Politika hau sortu eta UDG > Erabiltzaileak Antolakuntza-Unitatean lotu da.
 
+![Imagen image_094.png](../imgdoc/sistemak/image_093.png)
+
+
 Politika honek  \192.168.53.10\Publikoa\fondo_udg.jpg irudia ezartzen du mahaigaineko atzeko plano gisa langile guztien ekipoetan saioa hastean.
 
-Lehendabizi irudia UDG/Publikoa karpetan gordeko dugu, domenuko pertsona guztiek ikusi dezaten.
-
-![Imagen image_092.png](../imgdoc/sistemak/image_091.png)
+Lehendabizi irudia UDG/Publikoa karpetan gordeko dugu, domenuko pertsona guztiek ikusi dezaten:
 
 ![Imagen image_093.png](../imgdoc/sistemak/image_092.png)
 
 Eskuineko klik-a, editar eta hurrengo ruta hau jarraitu: Configuración de usuario > Directivas > Plantillas administrativas > Desktop > Desktop eta “Tapiz de escritorio” aukeratu.
 
-![Imagen image_094.png](../imgdoc/sistemak/image_093.png)
+![Imagen image_095.png](../imgdoc/sistemak/image_094.png)
+
 
 Orain hiru bezeroetan egingo dugu proba:
 
-![Imagen image_095.png](../imgdoc/sistemak/image_094.png)
 
 ![Imagen image_096.png](../imgdoc/sistemak/image_095.png)
 
 ![Imagen image_097.png](../imgdoc/sistemak/image_096.png)
 
+![Imagen image_098.png](../imgdoc/sistemak/image_097.png)
+
+
 Segurtasun-neurri gisa, Marketing saileko erabiltzaileei Kontrol Panela eta Sistemaren Ezarpenak blokeatu zaizkie, nahi gabeko konfigurazio-aldaketak saihesteko.
 
-![Imagen image_098.png](../imgdoc/sistemak/image_097.png)
+![Imagen image_099.png](../imgdoc/sistemak/image_098.png)
 
 Ruta: Configuración de usuario > Directivas > Plantillas administrativas > Panel de control.
 
