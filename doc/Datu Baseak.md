@@ -43,7 +43,7 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 
 ---
 
-## MariaDB Implementation (`CREATE TABLE`)
+## MariaDB Implementation (CREATE TABLE)
 
 For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command CREATE TABLE.
 
@@ -57,8 +57,7 @@ CREATE TABLE Plan ( <br>
     description text <br>
 );
 
-
-We used the same structure to create every table: 
+This is an example of the command used to create the tables. First with the command "CREATE TABLE” we created the table  To put the primary key we used the command PRIMARY KEY in the end of every attribute that we wanted to to be the primary key. That attribute is created as an auto increment because, in that way, the database will automatically update every time you insert something new. The int is used to prevent putting decimals (it is normally used on primary keys).  The unique is used to make a name (in this case) unique which means that it can't be repeated. The varchar is used in this case to limit the capacity of characters used on that field. The decimal is designed for currency in our case for price. Finally the command text is used for large text builds for strings and full paragraphs.  We used the same structure to create every table
 
 
 CREATE TABLE Role ( <br>
@@ -355,29 +354,29 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback <br>
 
 ### Explanations
 
-- **`CREATE TABLE`**: Creates a new table. We used the same structure to create every table.
-- **`PRIMARY KEY`**: Defines the primary key attribute for the table.
-- **`AUTO_INCREMENT`**: Automatically increments the ID every time a new record is inserted.
-- **`INT`**: Stores integer numbers without decimals (normally used on primary keys).
-- **`UNIQUE`**: Prevents duplicate values in a column.
-- **`VARCHAR`**: Limits the maximum number of characters allowed in a field.
-- **`DECIMAL`**: Designed for exact numeric values such as currency (`price`).
-- **`TEXT`**: Used for long strings and full paragraphs.
-- **`ALTER TABLE`**: Modifies an existing table to add or drop columns/constraints.
-- **`ADD FOREIGN KEY`**: Creates a foreign key constraint.
-- **`REFERENCES`**: Indicates which parent table and column the foreign key points to.
-- **`ADD CONSTRAINT fk_film_content FOREIGN KEY`**: Assigns an explicit, custom name to a foreign key.
-- **`ON DELETE CASCADE`**: Automatically deletes child records when a parent record is removed.
-- **`ON UPDATE CASCADE`**: Automatically updates child records when a parent record is updated.
-- **`NOT NULL`**: Forces a column to always contain a value.
-- **`CHECK`**: Limits a column to only accept specific values (e.g., `minimum_age` can only be `-18` or `18`).
+- **CREATE TABLE**: Creates a new table. We used the same structure to create every table.
+- **PRIMARY KEY**: Defines the primary key attribute for the table.
+- **AUTO_INCREMENT**: Automatically increments the ID every time a new record is inserted.
+- **INT**: Stores integer numbers without decimals (normally used on primary keys).
+- **UNIQUE**: Prevents duplicate values in a column.
+- **VARCHAR**: Limits the maximum number of characters allowed in a field.
+- **DECIMAL**: Designed for exact numeric values such as currency (`price`).
+- **TEXT**: Used for long strings and full paragraphs.
+- **ALTER TABLE**: Modifies an existing table to add or drop columns/constraints.
+- **ADD FOREIGN KEY**: Creates a foreign key constraint.
+- **REFERENCES**: Indicates which parent table and column the foreign key points to.
+- **ADD CONSTRAINT fk_film_content FOREIGN KEY**: Assigns an explicit, custom name to a foreign key.
+- **ON DELETE CASCADE**: Automatically deletes child records when a parent record is removed.
+- **ON UPDATE CASCADE**: Automatically updates child records when a parent record is updated.
+- **NOT NULL**: Forces a column to always contain a value.
+- **CHECK**: Limits a column to only accept specific values (e.g., `minimum_age` can only be `-18` or `18`).
 
 ---
 
 ## Queries
 
 ### Exercise 1
-Extract information about the series in your database (`content_id`, episode title, episode details, series season or title, series name).
+Extract information about the series in your database (content_id, episode title, episode details, series season or title, series name).
 
 
 SELECT <br>
@@ -462,7 +461,7 @@ WHERE DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) < 
 ![6](../imgdoc/DB/6.png)
 
 ### Exercise 7
-Total amount of money each user has spent on subscriptions in the last three months (without using functions such as `MONTH`).
+Total amount of money each user has spent on subscriptions in the last three months (without using functions such as MONTH).
 
 SELECT <br>
     Users.IDuser,<br>
@@ -647,9 +646,9 @@ ORDER BY ikustaldi_kopurua DESC;<br>
 
 ## Connect to Our Database from Another Computer
 
-To allow queries to the `udg_platform` database from another computer on the same local network, we configured the host computer as follows:
+To allow queries to the udg_platform database from another computer on the same local network, we configured the host computer as follows:
 
-1. **Find local IP address:** Run `ipconfig` on the host machine. Our IP address is `192.168.53.24`.
+1. **Find local IP address:** Run ipconfig on the host machine. Our IP address is 192.168.53.24.
 ![IP](../imgdoc/DB/ip.png)
 3. **Create a remote MySQL user** in phpMyAdmin:
 
@@ -658,10 +657,10 @@ GRANT ALL PRIVILEGES ON udg_platform.* TO 'Markel_Zatika'@'%';<br>
 FLUSH PRIVILEGES;<br>
 
 
-3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find `bind-address` and change it to `0.0.0.0`.
+3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find bind-address and change it to 0.0.0.0.
 ![XAMPP](../imgdoc/DB/xampp.png)
 ![myini](../imgdoc/DB/myini.png)
-5. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: `3306` → **Allow the connection** → Name it `MySQL 3306`.
+5. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: 3306 → **Allow the connection** → Name it MySQL 3306.
 ![Firewall](../imgdoc/DB/fire_1.png)
 ![Firewall](../imgdoc/DB/fire_2.png)
 ![Firewall](../imgdoc/DB/fire_3.png)
@@ -675,38 +674,38 @@ mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
 ## Transactions
 
 ### Transaction 1 — Ane Etxebarria
-Registers the user **Ane Etxebarria** (`ane.etxebarria@udg.eus`, born `2000-05-15`) with role `1` and assigns her a new subscription to the `Familiar_Premium` plan (`IDplan = 4`).
+Registers the user **Ane Etxebarria** (ane.etxebarria@udg.eus, born 2000-05-15) with role 1 and assigns her a new subscription to the Familiar_Premium plan (IDplan = 4).
 
 START TRANSACTION;<br>
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
-VALUES (4, '2026-12-18', 1, 'Credit Card', 'Automatic');<br>
+VALUES (4, 2026-12-18, 1, Credit Card, Automatic);<br>
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
-VALUES ('Ane Etxebarria', 'ane.etxebarria@udg.eus', '1234', '2000-05-15', '2026-12-18', 1, LAST_INSERT_ID());<br>
+VALUES (Ane Etxebarria, ane.etxebarria@udg.eus, 1234, 2000-05-15, 2026-12-18, 1, LAST_INSERT_ID());<br>
 COMMIT;<br>
 
 
 ### Transaction 2 — Mikel Agirre
-Registers the user **Mikel Agirre** (`mikel.agirre@udg.eus`, born `1998-09-22`) with role `1` and assigns him a new subscription to the `Individual_Premium` plan (`IDplan = 2`).
+Registers the user **Mikel Agirre** (mikel.agirre@udg.eus, born 1998-09-22) with role 1 and assigns him a new subscription to the Individual_Premium plan (IDplan = 2).
 
 START TRANSACTION;<br>
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
-VALUES (2, '2026-12-18', 12, 'Credit Card', 'Manual');<br>
+VALUES (2, 2026-12-18, 12, Credit Card, Manual);<br>
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
-VALUES ('Mikel Agirre', 'mikel.agirre@udg.eus', '5678', '1998-09-22', '2026-12-18', 1, LAST_INSERT_ID());<br>
+VALUES (Mikel Agirre, mikel.agirre@udg.eus, 5678, 1998-09-22, 2026-12-18, 1, LAST_INSERT_ID());<br>
 COMMIT;<br>
 
 
 ---
 
-## Testing `DELETE CASCADE` and `RESTRICT`
+## Testing DELETE CASCADE and RESTRICT
 
-To test deleting from a parent table related to a child table (`Users`), we try to delete subscription `15`:
+To test deleting from a parent table related to a child table (Users), we try to delete subscription 15:
 
 DELETE FROM Subscription<br>
 WHERE IDsubscription = 15;<br>
 ![On delete](../imgdoc/DB/on_delete_1.png)
 
 
-The database blocks deleting subscription `15` from the parent table (`Subscription`) because at least one user in the child table (`Users`) is currently using it via the foreign key `fk_user_sub`. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when `ON DELETE CASCADE` is not set), protecting related data to prevent orphan users.
+The database blocks deleting subscription 15 from the parent table (Subscription) because at least one user in the child table (Users) is currently using it via the foreign key fk_user_sub. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when ON DELETE CASCADE is not set), protecting related data to prevent orphan users.
 ![on delete](../imgdoc/DB/on_delete_2.png)
 ````[cite: 1]
