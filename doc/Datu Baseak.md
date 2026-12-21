@@ -48,7 +48,7 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 ## Here is an example of the command used to create the tables:
 
 
-CREATE TABLE Plan ( 
+CREATE TABLE Plan ( <br>
     IDplan int AUTO_INCREMENT PRIMARY KEY, 
     name UNIQUE varchar(50), 
     price decimal(10,2), 
