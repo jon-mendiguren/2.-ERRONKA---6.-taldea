@@ -386,6 +386,7 @@ FROM Content
 INNER JOIN Episodes ON Content.IDcontent = Episodes.IDcontent 
 INNER JOIN Serie_Season ON Episodes.IDseason = Serie_Season.IDseason;
 
+![1](imgdoc/DB/1.png)
 
 ### Exercise 2
 Total number of views made by each user.
