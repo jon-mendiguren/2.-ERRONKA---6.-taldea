@@ -680,18 +680,18 @@ START TRANSACTION;<br>
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
 VALUES (4, 2026-12-18, 1, Credit Card, Automatic);<br>
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
-VALUES ('Ane Etxebarria', ane.etxebarria@udg.eus, 1234, 2000-05-15, 2026-12-18, 1, LAST_INSERT_ID());<br>
+VALUES (Ane Etxebarria, ane.etxebarria@udg.eus, 1234, 2000-05-15, 2026-12-18, 1, LAST_INSERT_ID());<br>
 COMMIT;<br>
 
 
 ### Transaction 2 — Mikel Agirre
-Registers the user **Mikel Agirre** (`mikel.agirre@udg.eus`, born `1998-09-22`) with role `1` and assigns him a new subscription to the `Individual_Premium` plan (`IDplan = 2`).
+Registers the user **Mikel Agirre** (mikel.agirre@udg.eus, born 1998-09-22) with role 1 and assigns him a new subscription to the Individual_Premium plan (IDplan = 2).
 
 START TRANSACTION;<br>
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
-VALUES (2, '2026-12-18', 12, 'Credit Card', 'Manual');<br>
+VALUES (2, 2026-12-18, 12, Credit Card, Manual);<br>
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
-VALUES ('Mikel Agirre', 'mikel.agirre@udg.eus', '5678', '1998-09-22', '2026-12-18', 1, LAST_INSERT_ID());<br>
+VALUES (Mikel Agirre, mikel.agirre@udg.eus, 5678, 1998-09-22, 2026-12-18, 1, LAST_INSERT_ID());<br>
 COMMIT;<br>
 
 
@@ -699,13 +699,13 @@ COMMIT;<br>
 
 ## Testing `DELETE CASCADE` and `RESTRICT`
 
-To test deleting from a parent table related to a child table (`Users`), we try to delete subscription `15`:
+To test deleting from a parent table related to a child table (Users), we try to delete subscription 15:
 
 DELETE FROM Subscription<br>
 WHERE IDsubscription = 15;<br>
 ![On delete](../imgdoc/DB/on_delete_1.png)
 
 
-The database blocks deleting subscription `15` from the parent table (`Subscription`) because at least one user in the child table (`Users`) is currently using it via the foreign key `fk_user_sub`. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when `ON DELETE CASCADE` is not set), protecting related data to prevent orphan users.
+The database blocks deleting subscription 15 from the parent table (Subscription) because at least one user in the child table (Users) is currently using it via the foreign key fk_user_sub. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when ON DELETE CASCADE is not set), protecting related data to prevent orphan users.
 ![on delete](../imgdoc/DB/on_delete_2.png)
 ````[cite: 1]
