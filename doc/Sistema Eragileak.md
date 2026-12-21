@@ -784,7 +784,6 @@ Beste erabiltzaile batekin sartzen saiatu gara, baina baimenik ez duenez errorea
 
 ![Imagen image_192.png](../imgdoc/sistemak/image_192.png)
 
-
 Urruneko kudeaketa (RDP): Zerbitzarian urruneko mahaigaina aktibatu dugu NLArekin. Bezero makina birtual batetik administratzailearekin konektatuta, zerbitzaria kudeatu daiteke zerbitzarian aurrean egon gabe. Segurua da: NLAak saioa hasi aurretik autentifikazioa eskatzen du eta erabiltzaile arruntek ez dute konektatzeko baimenik
 
 
