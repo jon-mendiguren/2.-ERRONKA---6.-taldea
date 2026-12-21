@@ -14,7 +14,7 @@ We will be using our previous database for this new project.
 ## E/R Diagram
 
 This is our previous E/R diagram.
-![Er diagram](.../imgdoc/Datu baseak (2 erronka)/Er diagram.png)
+![1. irudia](imgdoc/Datu baseak (2 erronka)/Er diagram.png)
 ---
 
 ## 3NF Normalized Relational Model
