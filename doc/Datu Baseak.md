@@ -41,11 +41,11 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 
 ## MariaDB Implementation (`CREATE TABLE`)
 
-For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command `CREATE TABLE`.
+## For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command `CREATE TABLE`.
 
 Here is an example of the command used to create the tables:
 
-´*
+
 CREATE TABLE Plan ( 
     IDplan int AUTO_INCREMENT PRIMARY KEY, 
     name UNIQUE varchar(50), 
@@ -56,7 +56,7 @@ CREATE TABLE Plan (
 
 We used the same structure to create every table:
 
-#
+
 CREATE TABLE Role ( 
     IDrole int AUTO_INCREMENT PRIMARY KEY, 
     name UNIQUE varchar(50) 
