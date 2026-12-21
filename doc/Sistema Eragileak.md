@@ -32,13 +32,19 @@ Biltegiratze-unitate guztiak sortu ondoren, makina birtualaren SATA kontrolagail
 
 ![6. irudia](../imgdoc/sistemak/image_005.png)
 
+Makina birtuala lehen aldiz abiarazi ondoren, Windows Server-en instalazioa martxan jarri da. Hasierako pantaila honetan, sistema eragilearen oinarrizko ezarpen erregionalak konfiguratu dira.
+
 ![Imagen image_007.png](../imgdoc/sistemak/image_006.png)
+
+Hurrengo urratsean, instalatuko den Windows Server 2022 bertsioa hautatu da. Eskaintzen diren aukeren artean, `Windows Server 2022 SERVERSTANDARD (x64 arkitektura)` edizioa aukeratu da, mahaigaineko ingurune grafikoa barne hartzen duena, zerbitzariaren hasierako kudeaketa eta konfigurazioa errazteko.
 
 ![Imagen image_008.png](../imgdoc/sistemak/image_007.png)
 
+
+
 ![Imagen image_009.png](../imgdoc/sistemak/image_008.png)
 
-![Imagen image_010.png](../imgdoc/sistemak/image_09.png)
+![Imagen image_010.png](../imgdoc/sistemak/image_009.png)
 
 ![Imagen image_011.png](../imgdoc/sistemak/image_010.png)
 
