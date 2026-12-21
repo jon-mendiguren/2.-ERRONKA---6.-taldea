@@ -9,6 +9,8 @@ title: Datu-Baseak
 We will be using our previous database for this new project.
 
 
+![Er diagram](imgdoc/DB/Er_diagram.png)
+
 ---
 
 ## E/R Diagram
