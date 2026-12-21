@@ -140,15 +140,18 @@ Bukatzeko, faltan agertzen den diskoa kendu eta hasierako eskema berbera gelditz
 Enpresaren sare-azpiegitura modu profesional, seguru eta eskalagarrian kudeatzeko, **Active Directory (AD DS)** oinarri duen domeinu bat ezartzea erabaki da. Sistema horrek honako abantaila nagusiak eskaintzen ditu:
 
 * **Kudeaketa zentralizatua:** Erabiltzaileak, taldeak, ordenagailuak eta baliabideak leku bakar batetik administratzen dira, makina bakoitza banan-banan konfiguratzeko beharra saihestuz.
+
 * **Segurtasun-politikak (GPO):** Talde-politiken bidez, sareko ekipo eta erabiltzaile guztiei segurtasun-arauak, murrizketak eta konfigurazio bateratuak aplika dakizkieke modu automatikoan.
+
 * **Baliabideetarako sarbide kontrolatua:** Langile bakoitzak bere sailari eta baimen-mailari dagozkion karpeta partekatuetara soilik sarbidea duela bermatzen da, informazioaren konfidentzialtasuna babestuz.
+
 * **Eskalagarritasuna eta antolaketa:** Enpresa hazten doan heinean, langile edo gailu berriak gehitzea oso azkarra eta erraza da, Antolakuntza Unitateen (OU) bidez egitura argi mantenduz.
 
 Active Directoryren domeinu-zerbitzuen (AD DS) rola aukeratu dugu, domeinua sortzeko behar dena.
 
 ![Imagen image_026.png](../imgdoc/sistemak/image_026.png)
 
-Behin **Active Directory-ren domeinu-zerbitzuen (AD DS)** rola instalatuta, zerbitzaria domeinu-kontrolatzaile gisa sustatzeko morroia abiarazi da `UDG6` zerbitzarian. Hasierako urrats honetan, **baso berri bat gehitzea** (*Agregar un nuevo bosque*) hautatu da inplementazio-eragiketa gisa, eta enpresako sareko domeinu-erroaren izen moduan **`udg.local`** zehaztu da.
+Behin **Active Directory-ren domeinu-zerbitzuen (AD DS)** rola instalatuta, zerbitzaria domeinu-kontrolatzaile gisa sustatzeko morroia abiarazi da `UDG6` zerbitzarian. Hasierako urrats honetan, **baso berri bat gehitzea** (*Agregar un nuevo bosque*) hautatu da eta enpresako sareko domeinu izen moduan **`udg.local`** zehaztu da.
 
 ![Imagen image_027.png](../imgdoc/sistemak/image_027.png)
 
@@ -168,47 +171,92 @@ Domeinua instalatu ondoren, domeinu barruan sartzea ahalbidetzen da zerbitzarian
 
 ## Domeinuko Antolakuntza Unitateak
 
-Ondoren domeinuko antolakuntza unitateen egitura garatu dugu:
+Ondoren domeinuko antolakuntza unitateen egitura garatu dugu.
+
+Domeinuko baliabideak modu argi, antolatu eta eskalagarrian kudeatzeko, **Antolakuntza Unitateen (OU)** egitura hierarkikoa diseinatu da `UDG` barruan. Era horretan, erabiltzaileak, ekipoak eta taldeak bereizita geratzen dira, gerora baimenak eta talde-politikak (GPO) zehaztasunez aplikatu ahal izateko:
+
+* **`Erabiltzaileak`**: Langile guztien kontuak biltzen dituen unitatea. Enpresaren egiturari jarraituz, hiru azpiunitate edo sailetan banatu da (**`IT`**, **`Marketing`** eta **`Zuzendaritza`**), eta sail bakoitzean dagokion langilea sartu da.
+
+* **`Ordenagailuak`**: Domeinura lotutako ekipo eta lanpostu guztiak erabiltzaileetatik bereizita antolatzeko unitatea.
+
+* **`Taldeak`**: Baimenen kudeaketa zentralizatzeko sortutako unitatea. Bi azpiunitatetan egituratu da: **`Globalak`** (erabiltzaileak biltzeko talde globalak) eta **`Domeinu Lokala`** (baliabideetarako sarbide baimenak esleitzeko talde lokalak).
 
 ![Imagen image_033.png](../imgdoc/sistemak/image_033.png)
 
-Lehendabizi erabiltzaileak eta ekipoak desberdintzea erabaki dugu. Erabiltzaileak hiru sail desberdinetan banatu digutu, hala nola, Zuzendaritza, IT eta Marketinen. Bakoitzean langile bat sartu dugu, gure erronkako enpresa gisa:
-
-![Imagen image_034.png](../imgdoc/sistemak/image_033.png)
+Zuzendaritza barnean `Markel Zatika` erabiltzailea sartu da. 
 
 ![Imagen image_035.png](../imgdoc/sistemak/image_034.png)
 
+IT barnean `Samir El Ouafi` erabiltzailea sartu da. 
+
 ![Imagen image_036.png](../imgdoc/sistemak/image_035.png)
 
-Ondoren, taldeak bi zatitan banatzea erabaki dugu , alde batetik, Talde Globalak (TG), bertan erabiltzaileak esleituko ditugu. Sail bakoitzeko bat sortzea pentsatu dugu eta azkenik, langile guztiak batzen dituen bat.
+Marketin barnean `Jon Mendiguren` erabiltzailea sortu da.
 
 ![Imagen image_037.png](../imgdoc/sistemak/image_036.png)
 
+Antolakuntza Unitateen egitura prestatu ondoren, `UDG\Taldeak\Globalak` unitatearen barruan segurtasun-talde globalak (**TG**) sortu dira. Talde horien helburua enpresako erabiltzaileak sailen arabera multzokatzea da, geroko baimen-kudeaketa errazteko:
+
+* **`TG_Zuzendaritza`**: Zuzendaritza saileko kideak biltzeko.
+* **`TG_Marketing`**: Marketin saileko kideak biltzeko.
+* **`TG_IT`**: Informatika (IT) saileko kideak biltzeko.
+* **`TG_Langileak_UDG`**: Enpresako langile guztiak batera biltzeko talde orokorra.
+
 ![Imagen image_038.png](../imgdoc/sistemak/image_037.png)
+
+Taldeak sortu ostean, dagokien langilea esleitu zaio bakoitzari. `TG_Zuzendaritza` taldean **Markel Zatika** (`udg.local/UDG/Erabiltzaileak/Zuzendaritza`) gehitu da kide gisa.
 
 ![Imagen image_039.png](../imgdoc/sistemak/image_038.png)
 
+* **`TG_Marketing`**: **Jon Mendiguren** (`udg.local/UDG/Erabiltzaileak/Marketing`) esleitu da.
+
 ![Imagen image_040.png](../imgdoc/sistemak/image_039.png)
+
+* **`TG_IT`**: **Samir El Ouafi** (`udg.local/UDG/Erabiltzaileak/IT`) esleitu da.
 
 ![Imagen image_041.png](../imgdoc/sistemak/image_040.png)
 
-Beste aldetik, Domeinu Lokaleko “DL” taldeak sortu ditugu, hauetan ezarriko ditugu gure enpresaren karpeta desberdinen baimenak. (RW (Read/Write)  eta RO (Read Only))
+* **Azkenik, `TG_Langileak_UDG`**: Langile guztiak esleitu dira.
 
 ![Imagen image_042.png](../imgdoc/sistemak/image_041.png)
 
+Bestalde, `UDG\Taldeak\Domeinu Lokala` unitatearen barruan **Domeinu Lokaleko segurtasun-taldeak (DL)** sortu dira. Talde horien zeregina enpresako karpeta partekatuen gaineko sarbide-baimenak kontrolatzea da, **RW** (*Read/Write*, irakurtzeko eta idazteko) eta **RO** (*Read Only*, irakurtzeko soilik) mailen arabera bereizita:
+
+* **`DL_Karpeta_Zuzendaritza_RW`**: Zuzendaritzako karpetan irakurtzeko eta idazteko baimenak.
+* **`DL_Karpeta_Marketing_RW`**: Marketin saileko karpetan irakurtzeko eta idazteko baimenak.
+* **`DL_Karpeta_Marketing_RO`**: Marketin saileko karpetan irakurtzeko soilik baimenak.
+* **`DL_Karpeta_IT_RW`**: IT saileko karpetan irakurtzeko eta idazteko baimenak.
+* **`DL_Karpeta_Publikoa_RW`**: Karpeta publikoan irakurtzeko eta idazteko baimenak.
+
 ![Imagen image_043.png](../imgdoc/sistemak/image_042.png)
+
+Domeinu Lokaleko (DL) taldeak sortu ondoren, dagozkien Talde Globalak (TG) esleitu zaizkie kide gisa, AGDLP eredua jarraituz:
+
+* **`DL_Karpeta_Zuzendaritza_RW`**: `TG_Zuzendaritza` talde globala gehitu da, Zuzendaritzako kideek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
 
 ![Imagen image_044.png](../imgdoc/sistemak/image_043.png)
 
+* **`DL_Karpeta_Marketing_RW`**: `TG_Marketing` talde globala gehitu da, Marketin saileko langileek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
+
 ![Imagen image_045.png](../imgdoc/sistemak/image_044.png)
+
+* **`DL_Karpeta_Marketing_RO`**: `TG_Zuzendaritza` taldea gehitu da, Zuzendaritzak Marketin saileko dokumentuak ikusi ahal izateko, baina aldaketarik egin gabe (irakurtzeko soilik).
 
 ![Imagen image_046.png](../imgdoc/sistemak/image_045.png)
 
+* **`DL_Karpeta_IT_RW`**: `TG_IT` taldea gehitu da, IT saileko langileek beren karpetan irakurtzeko eta idazteko baimen osoa izan dezaten.
+
 ![Imagen image_047.png](../imgdoc/sistemak/image_046.png)
 
-RAID 5 unitatean UDG  karpeta nagusia eta sail bakoitzeko azpikarpetak (Zuzendaritza, Marketing, IT, Publikoa) sortu dira. Sareko sarbidea gaitzeko SMB baimenak zabaldu dira (Usuarios autentificados -> Kontrol osoa), eta benetako murrizketak NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei soilik dagozkien baimenak (Aldatu edo Irakurri) emanez.
+Azkenik, **`DL_Karpeta_Publikoa_RW`** taldean `TG_Langileak_UDG` gehitu da, enpresako langile guztiek karpeta publikoan irakurri eta idatzi ahal izateko.
 
 ![Imagen image_048.png](../imgdoc/sistemak/image_047.png)
+
+# Karpetak eta Baimenak 
+
+RAID 5 unitatean UDG  karpeta nagusia eta sail bakoitzeko azpikarpetak (Zuzendaritza, Marketing, IT, Publikoa) sortu dira. Sareko sarbidea gaitzeko SMB baimenak zabaldu dira (Usuarios autentificados -> Kontrol osoa), eta benetako murrizketak NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei soilik dagozkien baimenak emanez.
+
+![Imagen image_049.png](../imgdoc/sistemak/image_048.png)
 
 Lau karpetetan NTFS herentzia desgaitu da eta Erabiltzaileak (Users) talde lehenetsia kendu da, baimenik gabeko sarbideak erabat blokeatzeko. SYSTEM eta Administratzaileak taldeek kontrol osoa mantentzen dute karpeta guztietan. Gainera, gutxieneko pribilegioaren printzipioa jarraituz, Zuzendaritza sailak ez du sarbiderik IT karpetan
 
@@ -221,41 +269,61 @@ Baimenen taula:
 | IT | Usuarios autentificados (Kontrol osoa) | TG_IT | DL_Karpeta_IT_RW | Aldatu (Modify) | Samir |
 | Publikoa | Usuarios autentificados (Kontrol osoa) | TG_Langileak_UDG | DL_Karpeta_Publikoa_RW | Aldatu (Modify) | markel, jon, Samir |
 
-![Imagen image_049.png](../imgdoc/sistemak/image_048.png)
+### SMB Baimenak (Sarea)
+
+**UDG KARPETA NAGUSIA:**
 
 ![Imagen image_050.png](../imgdoc/sistemak/image_049.png)
 
 ![Imagen image_051.png](../imgdoc/sistemak/image_050.png)
 
+**IT KARPETA:**
+
 ![Imagen image_052.png](../imgdoc/sistemak/image_051.png)
 
 ![Imagen image_053.png](../imgdoc/sistemak/image_052.png)
+
+**MARKETING KARPETA:**
 
 ![Imagen image_054.png](../imgdoc/sistemak/image_053.png)
 
 ![Imagen image_055.png](../imgdoc/sistemak/image_054.png)
 
+**PUBLIKOA KARPETA:**
+
 ![Imagen image_056.png](../imgdoc/sistemak/image_055.png)
 
 ![Imagen image_057.png](../imgdoc/sistemak/image_056.png)
 
-![Imagen image_058.png](../imgdoc/sistemak/image_057.png)
+**ZUZENDARITZA KARPETA:**
 
-NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei soilik dagozkien baimenak emanez. Segurtasun-irizpide profesionalak jarraituz, Zuzendaritza sailari ez zaio IT karpetarako sarbiderik eman. Horren arrazoia gutxieneko pribilegioaren printzipioa (Principle of Least Privilege) aplikatzea da: erabiltzaile bakoitzak bere eguneroko lana betetzeko behar dituen baliabideak soilik eskuratu behar ditu. IT karpetak azpiegitura teknikoarekin, zerbitzariaren konfigurazioarekin eta segurtasun-kopiekin lotutako fitxategi kritikoak gordetzen ditu; beraz, sarbidea IT sailera soilik mugatzeak informazio sentikorraren konfidentzialtasuna babesten du eta nahi gabeko aldaketak edo ezabatzeak saihesten ditu. Zuzendaritzarekin partekatu beharreko txosten teknikoak Publikoa karpetaren bidez partekatuko dira.
+![Imagen image_058.png](../imgdoc/sistemak/image_057.png)
 
 ![Imagen image_059.png](../imgdoc/sistemak/image_058.png)
 
+### NTFS Baimenak (Segurtasuna)
+
+NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei soilik dagozkien baimenak emanez. Segurtasun-irizpide profesionalak jarraituz, Zuzendaritza sailari ez zaio IT karpetarako sarbiderik eman. Horren arrazoia gutxieneko pribilegioaren printzipioa (Principle of Least Privilege) aplikatzea da: erabiltzaile bakoitzak bere eguneroko lana betetzeko behar dituen baliabideak soilik eskuratu behar ditu. IT karpetak azpiegitura teknikoarekin, zerbitzariaren konfigurazioarekin eta segurtasun-kopiekin lotutako fitxategi kritikoak gordetzen ditu; beraz, sarbidea IT sailera soilik mugatzeak informazio sentikorraren konfidentzialtasuna babesten du eta nahi gabeko aldaketak edo ezabatzeak saihesten ditu. Zuzendaritzarekin partekatu beharreko txosten teknikoak Publikoa karpetaren bidez partekatuko dira.
+
+**ZUZENDARITZA KARPETA:**
+
 ![Imagen image_060.png](../imgdoc/sistemak/image_059.png)
+
+**IT KARPETA:**
 
 ![Imagen image_061.png](../imgdoc/sistemak/image_060.png)
 
+**MARKETING KARPETA:**
+
 ![Imagen image_062.png](../imgdoc/sistemak/image_061.png)
+
+**PUBLIKOA KARPETA:**
+
+![Imagen image_063.png](../imgdoc/sistemak/image_062.png)
 
 Orain bezero bakoitzari makina birtual bat sortuko diogu domeinura sartzeko eta karpeten baimenak ondo dauden berrikusteko. Windows 11 pro instalatu diegu.
 
 Hauxe izan da 3 makineri aplikatu izan zaien konfigurazioa, bakoitzari dagokion izena emanez:
-
-![Imagen image_063.png](../imgdoc/sistemak/image_062.png)
 
 ![Imagen image_064.png](../imgdoc/sistemak/image_063.png)
 
