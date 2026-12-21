@@ -190,7 +190,7 @@ ADD FOREIGN KEY (IDgenre_group) REFERENCES Genre(IDgenre);<br>
 
 ## Populating the Database (AI Prompt)
 
-To put information into the database we sent our database structure to an AI and used the following prompt:
+To put information into the database we sent our database structure to an AI and asked for a useful prompt so we could add realistic and consistent data. This is what we got:
 
 > I want you to populate my existing database, **UDG_Platform**, with realistic and consistent sample data.
 > The database represents a streaming platform similar to Netflix. Your task is to generate realistic information for every table, following the existing database structure and relationships.

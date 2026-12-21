@@ -480,29 +480,30 @@ Ruta: Configuración de usuario > Directivas > Plantillas administrativas > Pane
 
 Irudian ikusten den bezala, jon erabiltzailea irekitzen saiatzean sistemak ukapen-mezua erakusten du.
 
+![Imagen image_100.png](../imgdoc/sistemak/image_099.png)
+
 Erabiltzaileei enpresako baliabideetarako sarbidea errazteko, Talde Politika hau sortu eta UDG > Erabiltzaileak Antolakuntza-Unitatean lotu da. Politika honek \\192.168.53.10 zerbitzariko karpeta partekatuetara daraman Carpetas UDG lasterbidea sortzen du automatikoki langile guztien mahaigainean saioa hastean.
 
-![Imagen image_100.png](../imgdoc/sistemak/image_99.png)
+![Imagen image_101.png](../imgdoc/sistemak/image_100.png)
 
 Ruta: Configuración de usuario > Preferencias > Configuración de Windows > Accesos directos (Shortcuts).
 
 Ondoren, acceso directo berri bat sortuko dugu:
 
-![Imagen image_101.png](../imgdoc/sistemak/image_100.png)
+![Imagen image_102.png](../imgdoc/sistemak/image_101.png)
 
 Orain hiru bezeroetan ikusiko dugu ea ondo aplikatu izan den:
-
-![Imagen image_102.png](../imgdoc/sistemak/image_101.png)
 
 ![Imagen image_103.png](../imgdoc/sistemak/image_102.png)
 
 ![Imagen image_104.png](../imgdoc/sistemak/image_103.png)
 
+![Imagen image_105.png](../imgdoc/sistemak/image_104.png)
+
+
 Bukatzen joateko bezero bakoitzari aplikatzen zaizkion GPOak (gpresult /r):
 
 BEZERO1:
-
-![Imagen image_105.png](../imgdoc/sistemak/image_104.png)
 
 ![Imagen image_106.png](../imgdoc/sistemak/image_105.png)
 
@@ -517,6 +518,8 @@ BEZEROA3:
 ![Imagen image_109.png](../imgdoc/sistemak/image_108.png)
 
 ![Imagen image_110.png](../imgdoc/sistemak/image_109.png)
+
+# Zerbitzaria Monitorizatzeko Alertak
 
 Zerbitzariaren errendimendua kontrolatzeko, perfmon tresna konfiguratu da baliabide nagusiak (CPU, RAM, RAID 5 diskoa eta sarea) denbora errealean monitorizatzeko.
 
