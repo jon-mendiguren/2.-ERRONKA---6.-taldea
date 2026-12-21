@@ -9,14 +9,15 @@ title: Datu-Baseak
 We will be using our previous database for this new project.
 
 
-![Er diagram](../imgdoc/DB/Er_diagram.png)
+
 
 ---
 
 ## E/R Diagram
 
 This is our previous E/R diagram.
-![1. irudia](imgdoc/Datu baseak (2 erronka)/Er diagram.png)
+
+![Er diagram](../imgdoc/DB/Er_diagram.png)
 ---
 
 ## 3NF Normalized Relational Model
