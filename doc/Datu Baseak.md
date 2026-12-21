@@ -56,7 +56,7 @@ CREATE TABLE Plan (
 
 We used the same structure to create every table:
 
-###
+#
 CREATE TABLE Role ( 
     IDrole int AUTO_INCREMENT PRIMARY KEY, 
     name UNIQUE varchar(50) 
@@ -134,7 +134,7 @@ CREATE TABLE Content_Genre (
     IDcontent int, 
     PRIMARY KEY (IDgenre, IDcontent) 
 );
-###
+#
 
 ---
 
