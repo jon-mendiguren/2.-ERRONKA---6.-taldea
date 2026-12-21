@@ -2,7 +2,7 @@
 layout: page
 title: Datu-Baseak
 ---
-# Datu baseak - Proiektuaren Dokumentazioa
+
 
 # Database Documentation — UDG_Platform
 
