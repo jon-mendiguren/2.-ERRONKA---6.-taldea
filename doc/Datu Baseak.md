@@ -201,7 +201,7 @@ To put information into the database we sent our database structure to an AI and
 > - Generate realistic data, not random or meaningless values.
 > - Make sure all IDs match correctly across related tables.
 > - Respect the relationships between users, subscriptions, plans, content, genres, roles, and episodes.
-> - Generate SQL `INSERT INTO` statements that I can execute directly in MySQL.
+> - Generate SQL INSERT INTO statements that I can execute directly in MySQL.
 > - Insert data in the correct order to avoid Foreign Key errors.
 > - Do not modify my existing database structure or create additional tables.
 > - Do not add new columns or change existing data types.
@@ -211,10 +211,10 @@ To put information into the database we sent our database structure to an AI and
 >
 > | Plan name | Monthly price | Description |
 > | :--- | :--- | :--- |
-> | `Individual_Basic` | 10€ | Personal plan to watch the content. Ads are included. |
-> | `Individual_Premium` | 15€ | Personal plan to watch the content. Ads are not included. |
-> | `Familiar_Basic` | 35€ | Family plan to watch the content. Maximum 5 users. Ads are included. |
-> | `Familiar_Premium` | 50€ | Family plan to watch the content. Maximum 5 users. Ads are not included. |
+> | Individual_Basic | 10€ | Personal plan to watch the content. Ads are included. |
+> | Individual_Premium | 15€ | Personal plan to watch the content. Ads are not included. |
+> | Familiar_Basic | 35€ | Family plan to watch the content. Maximum 5 users. Ads are included. |
+> | Familiar_Premium | 50€ | Family plan to watch the content. Maximum 5 users. Ads are not included. |
 >
 > Additional subscription rules:
 > - Individual plans must have exactly one user.
@@ -228,11 +228,11 @@ To put information into the database we sent our database structure to an AI and
 > - **Role:** There are only two possible roles: Adults and Kids.
 > - **Users:** Generate realistic fictional users with names, passwords, dates of birth, account creation dates, and email addresses. Assign each user a subscription and a role consistent with their age.
 > - **Subscription:** Generate subscriptions with realistic payment methods, renewal types, durations, start dates, and associated plans.
-> - **Content:** Populate the platform with realistic films, documentaries, and episodes (`minimum_age`: `-18` or `+18`; `duration`: integer in seconds, max 24 hours).
+> - **Content:** Populate the platform with realistic films, documentaries, and episodes (minimum_age: -18 or +18; duration: integer in seconds, max 24 hours).
 > - **Serie_Season:** Create realistic series and seasons. Each episode must belong to one series/season.
 > - **Film, Documentary and Episodes:** Subtypes of Content. Every record must reference an existing Content ID and belong to only one subtype.
-> - **Genre:** Create realistic genres and subgenres using the recursive relationship through `IDgenre_group`. Main genres should have a `NULL` parent ID.
-> - **Content_Role:** `+18` content: Adults only. `-18` content: Both Adults and Kids.
+> - **Genre:** Create realistic genres and subgenres using the recursive relationship through IDgenre_group. Main genres should have a NULL parent ID.
+> - **Content_Role:** +18 content: Adults only. -18 content: Both Adults and Kids.
 > - **Content_Users:** Generate realistic viewing history with timestamps, stop marks and feedback. Users should only watch content they are allowed to access.
 > - **Content_Genre:** Assign one or more appropriate genres to each content item.
 >
@@ -261,7 +261,7 @@ To put information into the database we sent our database structure to an AI and
 >
 > ### 6. Output format
 > - Provide the complete SQL code divided into sections, one for each table.
-> - Use simple MySQL `INSERT INTO` statements.
+> - Use simple MySQL INSERT INTO statements.
 > - Verify that all foreign key references and business rules are respected.
 
 *Note: The generated SQL script was around 2,600 lines, so it is not included in this document.*
