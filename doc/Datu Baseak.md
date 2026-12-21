@@ -277,7 +277,7 @@ Now we add restrictions to the database:
 USE UDG_Platform;
 
 -- UNIQUE constraints
-ALTER TABLE Plan ADD CONSTRAINT uq_plan_name UNIQUE (name);<br>
+*ALTER TABLE Plan ADD CONSTRAINT uq_plan_name UNIQUE (name);*<br>
 ALTER TABLE Role ADD CONSTRAINT uq_role_name UNIQUE (name);<br>
 ALTER TABLE Users ADD CONSTRAINT uq_users_name UNIQUE (name);<br>
 ALTER TABLE Users ADD CONSTRAINT uq_users_email UNIQUE (email);<br>
