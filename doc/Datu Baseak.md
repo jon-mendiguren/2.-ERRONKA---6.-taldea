@@ -41,9 +41,9 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 
 ## MariaDB Implementation (`CREATE TABLE`)
 
-## For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command `CREATE TABLE`.
+## For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command CREATE TABLE.
 
-Here is an example of the command used to create the tables:
+## Here is an example of the command used to create the tables:
 
 
 CREATE TABLE Plan ( 
@@ -142,7 +142,7 @@ CREATE TABLE Content_Genre (
 
 Now, we will add the foreign keys to the SQL code:
 
-```sql
+
 -- 1. Subscription -> Plan
 ALTER TABLE Subscription
 ADD FOREIGN KEY (IDplan) REFERENCES Plan(IDplan);
@@ -179,7 +179,7 @@ ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);
 -- 5. Genre Recursive Relationship (Subgenres)
 ALTER TABLE Genre
 ADD FOREIGN KEY (IDgenre_group) REFERENCES Genre(IDgenre);
-```
+
 
 ---
 
