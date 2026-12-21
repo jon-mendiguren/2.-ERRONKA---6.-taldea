@@ -12,7 +12,7 @@ Proiektu honen helburu nagusia enpresaren beharrei erantzuten dien azpiegitura t
 
 Lehenik eta behin, zerbitzariaren oinarrizko sistema hedatzeko urratsak eman dira VirtualBox birtualizazio-ingurunean. Zeregin horretarako, Windows Server 2022 edizioa hautatu da sistema eragile gisa, egonkortasuna eta segurtasun-ezaugarri aurreratuak eskaintzen dituelako. Makina birtuala sortu eta behar bezala identifikatzeko, Windows Server - 2. Erronka izena esleitu zaio, geroko kudeaketa lanetan erraz bereizteko.
 
-![1. irudia](../imgdoc/sistemak/image_001.png)
+![1. irudia](../imgdoc/sistemak/izena.png)
 
 Behin makina birtualaren oinarrizko datuak zehaztuta, sistema eragilearen errendimendu egokia bermatzeko beharrezko hardware birtualaren baliabideak esleitu dira. Zehazki, 6000 MB-ko (6 GB inguru) RAM memoria eta 4 prozesadore-nukleo (CPU) konfiguratu dira.
 
