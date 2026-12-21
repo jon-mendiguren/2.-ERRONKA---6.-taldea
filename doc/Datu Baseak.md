@@ -660,7 +660,7 @@ FLUSH PRIVILEGES;<br>
 3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find bind-address and change it to 0.0.0.0.
 ![XAMPP](../imgdoc/DB/xampp.png)
 ![myini](../imgdoc/DB/myini.png)
-5. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: 3306 → **Allow the connection** → Name it `MySQL 3306`.
+5. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: 3306 → **Allow the connection** → Name it MySQL 3306.
 ![Firewall](../imgdoc/DB/fire_1.png)
 ![Firewall](../imgdoc/DB/fire_2.png)
 ![Firewall](../imgdoc/DB/fire_3.png)
@@ -674,7 +674,7 @@ mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
 ## Transactions
 
 ### Transaction 1 — Ane Etxebarria
-Registers the user **Ane Etxebarria** (ane.etxebarria@udg.eus, born 2000-05-15) with role 1 and assigns her a new subscription to the Familiar_Premium plan (`IDplan = 4`).
+Registers the user **Ane Etxebarria** (ane.etxebarria@udg.eus, born 2000-05-15) with role 1 and assigns her a new subscription to the Familiar_Premium plan (IDplan = 4).
 
 START TRANSACTION;<br>
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
@@ -697,7 +697,7 @@ COMMIT;<br>
 
 ---
 
-## Testing `DELETE CASCADE` and `RESTRICT`
+## Testing DELETE CASCADE and RESTRICT
 
 To test deleting from a parent table related to a child table (Users), we try to delete subscription 15:
 
