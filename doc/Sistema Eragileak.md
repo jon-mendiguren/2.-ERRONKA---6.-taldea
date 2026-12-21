@@ -185,6 +185,7 @@ Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizek
 
 ![Imagen image_145.png](../imgdoc/sistemak/image_144.png)
 
+## Programazioaren egiaztapena
 
 Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain" aukera erabiliz proba-kopia bat exekutatu da eskuz. Irudian ikusten den bezala, prozesua akatsik gabe amaitu da ("Osatuta" / "Completado"), berreskuratze-puntu bat sortuz.
 
@@ -192,6 +193,7 @@ Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain
 
 ![Imagen image_148.png](../imgdoc/sistemak/image_147.png)
 
+## Diskoaren hutsegitea
 Babeskopia erabilgarria dela eta datuak behar bezala leheneratu daitezkeela egiaztatzeko, proba-fitxategi bat ezabatu da RAID 5 (E:) bolumeneko karpeta partekatu batetik. Ondoren, Windows Server Backup tresnako "Berreskuratu..." (Recuperar...) aukera erabili da B: diskoko azken babeskopia-puntutik fitxategia hautatu eta jatorrizko kokapenera leheneratzeko. Irudian ikusten den bezala, prozesua akatsik gabe osatu da ("Osatuta" / "Completado") eta fitxategia berriro erabilgarri dago bere karpetan.
 
 ![Imagen image_149.png](../imgdoc/sistemak/image_148.png)
