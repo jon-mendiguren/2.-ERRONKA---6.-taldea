@@ -176,7 +176,47 @@ Routerrean DHCP zerbitzaria desaktibatuta dagoenez, mugikorretik konektatzeko IP
 
 ---
 
-## 7. Isard-eko web-zerbitzariaren integrazioa
+## 7. Web Zerbitzaria (IsardVDI + Windows Server 2019 + IIS)
+
+Lehendabizi, Isard-en **Windows Server 2019** makina birtual bat abiarazi dugu oinarrizko konfigurazioarekin (`Web Zerbitzaria - 2. Erronka - 6T`) eta **VLAN 70** sarean konektatuta:
+
+* **vCPUs:** 4
+* **Memoria (RAM):** 8 GB
+* **Disko busa:** Virtio
+* **Sarea:** VLAN 70
+
+![kaixo](../imgdoc/sareak/isardconfig.png)
+
+Ondoren, web-zerbitzariari izena (`WebServer6T`) eta IP finkoa ezarri dizkiogu:
+
+![kaixo](../imgdoc/sareak/isardizena.png)
+
+* **IP helbidea:** `192.168.70.104`
+* **Azpisare-maskara:** `255.255.255.0`
+* **Ataria (Gateway):** `192.168.70.254`
+* **DNS zerbitzaria:** `8.8.8.8`
+
+![kaixo](../imgdoc/sareak/isardipa.png)
+
+Orain, **IIS (Internet Information Services)** web-zerbitzari rola instalatu dugu (*Administrador del servidor* > *Agregar roles y características* > *Servidor web (IIS)*), gure webgunea bertan ostatatu ahal izateko.
+
+![kaixo](../imgdoc/sareak/isardinstalazio.png)
+
+Ondoren, gure GitHub-eko errepositoriotik (`jon-mendiguren/2.-ERRONKA---6.-taldea`) webgunearen fitxategiak deskargatu ditugu.
+
+![kaixo](../imgdoc/sareak/isardgit.png)
+
+Jarraian, webgunearen fitxategi guztiak (`css`, `img`, `js`, `index.html`, `orria1.html`...) **`C:\inetpub\wwwroot`** karpetan itsatsi ditugu.
+
+![kaixo](../imgdoc/sareak/isardarchives.png)
+
+Hori eginda, *Administrador del servidor* > *Herramientas* > *Administrador de Internet Information Services (IIS)* atalera joan gara, eta **`Default Web Site`** hautatuta, eskuineko **Iniciar** botoian klik egin dugu webgunea abiarazteko.
+
+![kaixo](../imgdoc/sareak/webactivar.png)
+
+Azkenik, Windows-eko **Firewall-a** desaktibatu dugu ping-ak iritsi ahal izateko, eta sareko edozein ordenagailutatik `http://192.168.70.104/` helbidea nabigatzailean jarriz webgunera sartzea lortu dugu.
+
+## 8. Isard-eko web-zerbitzariaren integrazioa
 
 Azkenik, **IsardVDI**-n dugun web-zerbitzaria (`http://192.168.70.104`) sarean integratu eta probatu dugu. R3 sarean dagoen ordenagailutik (`192.168.53.170`) webgunera zuzenean sartu gara:
 
