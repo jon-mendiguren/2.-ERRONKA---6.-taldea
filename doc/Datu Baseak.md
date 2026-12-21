@@ -25,9 +25,9 @@ This is our previous E/R diagram.
 
 | Table / Entity | Primary Key (PK) | Foreign Keys (FK) | Attributes |
 | :--- | :--- | :--- | :--- |
-| **Plan** | `IDplanSS` | — | `name`, `price`, `description` |
-| **Subscription** | `IDsubscription` | `IDplan` | `paying method`, `renew type`, `duration`, `date start` |
-| **Users** | `IDuser` | `IDsubscription`, `IDrole` | `Name`, `password`, `date of birth`, `date of creation`, `email` |
+| **Plan** | IDplanSS | — | name, price, description |
+| **Subscription** | IDsubscription | IDplan | paying method, renew type, duration, date start |
+| **Users** | `IDuser` | IDsubscription, IDrole | Name, password, date of birth, date of creation, email |
 | **Role** | `IDrole` | — | `Name` |
 | **Content** | `IDcontent` | — | `title`, `minimun age`, `duration`, `sumary` |
 | **Film** | `IDcontent` | `IDcontent` | — |
