@@ -6,7 +6,7 @@ title: Sistemak
 
 Proiektu honen helburu nagusia enpresaren beharrei erantzuten dien azpiegitura teknologiko fidagarria diseinatzea eta zabaltzea izan da. Horretarako, birtualizazio-ingurune desberdinak landu dira, bai ISARD plataforman bai VirtualBox erabiliz, zerbitzarien oinarrizko arkitektura eraikitzeko. Fase honetan arreta berezia jarri da hasierako konfigurazioan eta sistemen prestaketan; izan ere, oinarri horren sendotasunaren araberakoa da ondoren ezarri diren zerbitzu guztien funtzionamendu zuzena.
 
-# Windows Server Konfigurazioa
+# Windows Server Hasierako Konfigurazioa
 
 Lehenik eta behin, zerbitzariaren oinarrizko sistema hedatzeko urratsak eman dira VirtualBox birtualizazio-ingurunean. Zeregin horretarako, Windows Server 2022 edizioa hautatu da sistema eragile gisa, egonkortasuna eta segurtasun-ezaugarri aurreratuak eskaintzen dituelako. Makina birtuala sortu eta behar bezala identifikatzeko, Windows Server - 2. Erronka izena esleitu zaio, geroko kudeaketa lanetan erraz bereizteko.
 
@@ -40,63 +40,100 @@ Hurrengo urratsean, instalatuko den Windows Server 2022 bertsioa hautatu da. Esk
 
 ![Imagen image_008.png](../imgdoc/sistemak/image_007.png)
 
-
+Hurrengo pantailan, Windows Server sistema eragilea zein disko gogorretan instalatuko den zehaztu da. Makina birtualean sortutako unitate guztien artean, 60,0 GB-ko disko nagusia `(Drive 0 Unallocated Space)` hautatu da instalaziorako.
 
 ![Imagen image_009.png](../imgdoc/sistemak/image_008.png)
 
+Diskoa hautatu ondoren, Windows Server-en instalazio-prozesua abiatu da.
+
 ![Imagen image_010.png](../imgdoc/sistemak/image_009.png)
+
+Zerbitzaria sare lokalera modu zuzenean konektatzeko eta gainerako gailuekin komunikazioa bermatzeko, makina birtualaren sare-ezarpenak konfiguratu dira VirtualBox-en. Adaptador 1 gaituta dago eta `Adaptador puente (Bridge)` moduan ezarri da.
 
 ![Imagen image_011.png](../imgdoc/sistemak/image_010.png)
 
+Behin sistema barruan, zerbitzariaren sare-txartelari **IP helbide estatikoa** esleitu zaio **TCP/IPv4** protokoloaren propietateetan, geroko domeinu-, DNS- eta kudeaketa-zerbitzuek modu egonkorrean funtziona dezaten. Ezarritako parametroak honako hauek dira:
+
+* **IP helbidea:** `192.168.53.10`
+* **Azpisare-maskara:** `255.255.255.128`
+* **Atebide lehenetsia:** `192.168.53.126`
+* **DNS zerbitzari hobetsia:** `8.8.8.8`
+
 ![Imagen image_012.png](../imgdoc/sistemak/image_011.png)
 
-![Imagen image_013.png](../imgdoc/sistemak/image_012.png)
+# RAID 5 
+### Zergatik aukeratu da RAID 5?
+
+Enpresaren biltegiratze-beharrak aztertu ondoren, **RAID 5** arkitektura aukeratu da **erredundantzia, edukiera eta errendimenduaren arteko orekarik onena** eskaintzen duelako:
+
+* **Akatsen aurkako tolerantzia (Segurtasuna):** Paritate-informazioa disko guztien artean banatzen denez, hiru diskoetatik batek huts egiten badu ere, datuak ez dira galtzen eta zerbitzariak lanean jarrai dezake arazoarik gabe.
+* **Edukieraren aprobetxamendu ona:** RAID 1 bezalako sistemek edukieraren % 50 galtzen dute ispilu-kopiak egiteko. RAID 5-ean, aldiz, disko bakar baten tamaina baino ez da erabiltzen paritaterako; beraz, 20 GB-ko 3 diskorekin **40 GB erabilgarri** lortzen dira (espazio osoaren % 66 inguru).
+* **Irakurketa-abiadura hobetua:** Datuak hainbat diskotan banatuta daudenez, fitxategiak irakurtzeko prozesua azkarragoa da, zerbitzariaren erantzun-denbora hobetuz.
+* **Kostu-eraginkortasuna:** RAID 10 bezalako beste aukera seguru batzuekin alderatuta (gutxienez 4 disko behar dituztenak), RAID 5-ak babes maila handia eskaintzen du 3 disko soilekin, baliabideak optimizatuz.
+
+RAID 5 bolumena sortzen hasi aurretik, **Disko-kudeatzailean** (*Administración de discos*) sartu gara eta sistema eragileak detektatutako disko berri guztiak (**Disco 1**, **Disco 2**, **Disco 3** eta **Disco 4**) hasieratu ditugu. Horretarako, **GPT (Tabla de particiones GUID)** partizio-estiloa hautatu da, sistema modernoetarako estandarra eta fidagarriena delako.
 
 ![Imagen image_014.png](../imgdoc/sistemak/image_013.png)
 
+Ondoren, **RAID-5 bolumen berria** sortzeko morroia abiarazi da. Eskuragarri dauden diskoen artean, 20 GB inguruko hiru unitateak (**Disco 1**, **Disco 2** eta **Disco 3**) hautatu eta esleitu dira, `Disco 4` (babeskopietarako eta WSUS-erako prestatua) kanpoan utzita. Hori eginda, sistemak **40924 MB**-ko (40 GB inguru) tamaina erabilgarria kalkulatu du bolumen osoarentzat.
+
 ![Imagen image_015.png](../imgdoc/sistemak/image_014.png)
+
+RAID 5 bolumeneko diskoak hautatu ondoren, sistemak sortutako bolumen berrira erraz sartzeko **unitate-letra** esleitu zaio. Kasu honetan, **E** letra aukeratu da.
 
 ![Imagen image_016.png](../imgdoc/sistemak/image_015.png)
 
+Azkenik, datuak gorde ahal izateko, bolumena formateatu da[cite: 12]. Horretarako, honako parametro hauek ezarri dira:
+
+* **Fitxategi-sistema:** `NTFS`
+* **Esleipen-unitatearen tamaina:** `Predeterminado`
+* **Bolumenaren etiketa:** `Raid 5`
+
 ![Imagen image_017.png](../imgdoc/sistemak/image_016.png)
 
-Orain RAID 5ean disko baten hutsegitea eragingo dugu haren eraginkortasuna susatzeko. Bertan bi artxibo sortu ditugu, .txt bat (txikia) eta .bin bat pixu gehiagorekin.
+Prosezu guztia amaitu ondoren, horrela geratu da gure disko kudetzailea: 
 
 ![Imagen image_018.png](../imgdoc/sistemak/image_017.png)
 
+## Disko Baten Hutsegitea
+
+RAID 5 bolumenaren akatsen aurkako tolerantzia eta benetako eraginkortasuna egiaztatzeko, disko baten hutsegitea simulatuko da. Proba hori egin aurretik, bi fitxategi sortu dira **`E:\Proba`** karpetan, datuak osorik mantentzen direla ziurtatzeko:
+
+* **`handia.bin`**: tamaina handiagoko fitxategi bitarra (**102.400 KB**).
+* **`proba.txt`**: **1 KB**-ko testu-fitxategia.
+
+[Imagen image_019.png](../imgdoc/sistemak/image_018.png)
+
 Orain diskoaren hutsegitea eragingo dugu. Horretarako virtualbox-en disko bat kendu dugu, bizitza errealeko disko hutsegite bat simulatuz.
-
-![Imagen image_019.png](../imgdoc/sistemak/image_018.png)
-
-Disko administrazailean ikusi dezakegun bezala “error de redundancia” egoeran dago RAID-a eta diskoa “falta” bezala agertzen da.
 
 ![Imagen image_020.png](../imgdoc/sistemak/image_019.png)
 
-Hemen ikusi dezakegu nahiz eta erroera bertan egon artxiboak bertan daudela eta .txt artxiboa berdina dela
+Disko administrazailean ikusi dezakegun bezala “error de redundancia” egoeran dago RAID-a eta diskoa “falta" bezala agertzen da. Baita ere artxiboak bertan jarraitzen dutela ikusi dezakegu
 
 ![Imagen image_021.png](../imgdoc/sistemak/image_020.png)
+![Imagen image_022.png](../imgdoc/sistemak/image_021.png)
 
-RAID-a berriro berreskuratzeko diskoa berriro ere gehitu dugu
+RAID-a berriro berreskuratu ahal izateko, diskoa berriro ere gehitu dugu
 
 ![Imagen image_005.png](../imgdoc/sistemak/image_005.png)
 
 Disko administratzailean sartu eta reparar bolumen atala erabiliko dugu, RAID-a berreskuratzeko
 
-![Imagen image_022.png](../imgdoc/sistemak/image_021.png)
+![Imagen image_022.png](../imgdoc/sistemak/image_022.png)
 
-Ondoren berriro ere gehitutako diskoa aukeratuko dug eta hura dinamikoa bilakatzea ahalmenduko dugu.
+Ondoren berriro ere gehitutako diskoa aukeratuko dugu eta hura dinamikoa bilakatzea ahalmenduko dugu.
 
-![Imagen image_023.png](../imgdoc/sistemak/image_022.png)
+![Imagen image_023.png](../imgdoc/sistemak/image_023.png)
 
 Minutu gutxi batzuk itxaron ondoren, RAID5-a eta barneko artxiboak ondo daudela ziurtatu dugu.
 
-![Imagen image_024.png](../imgdoc/sistemak/image_023.png)
+![Imagen image_024.png](../imgdoc/sistemak/image_024.png)
 
 Bukatzeko, faltan agertzen den diskoa kendu eta hasierako eskema berbera gelditzen zaigu.
 
-![Imagen image_025.png](../imgdoc/sistemak/image_024.png)
+![Imagen image_025.png](../imgdoc/sistemak/image_025.png)
 
-DOMEINUA:
+# Domeinua sortzen - UDG
 
 Active Directoryren domeinu-zerbitzuen (AD DS) rola aukeratu dugu, domeinua sortzeko behar dena.
 
