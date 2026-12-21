@@ -401,7 +401,7 @@ FROM Users<br>
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Users.IDuser, Users.name<br>
 ORDER BY ikustaldi_kopurua DESC;<br>
-
+![2](../imgdoc/DB/2.png)
 
 ### Exercise 3
 List all the content, ordered by views from highest to lowest (only the five most viewed).
@@ -415,7 +415,7 @@ INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
 GROUP BY Content.IDcontent, Content.title<br>
 ORDER BY ikustaldi_kopurua DESC<br>
 LIMIT 5;<br>
-
+![3](../imgdoc/DB/3.png)
 
 ### Exercise 4
 List of all contents that have 0 views.
@@ -428,7 +428,7 @@ FROM Content<br>
 INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
 GROUP BY Content.IDcontent, Content.title<br>
 HAVING COUNT(Content_Users.IDuser) = 0;<br>
-
+![4](../imgdoc/DB/4.png)
 
 ### Exercise 5
 Number of views per subscription plan.
@@ -443,7 +443,7 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Plan.IDplan, Plan.name<br>
 ORDER BY ikustaldi_kopurua DESC;<br>
-
+![5](../imgdoc/DB/5.png)
 
 ### Exercise 6
 List of users whose subscription is expired or inactive.
@@ -457,7 +457,7 @@ SELECT <br>
 FROM Users<br>
 INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
 WHERE DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) < CURDATE();<br>
-
+![6](../imgdoc/DB/6.png)
 
 ### Exercise 7
 Total amount of money each user has spent on subscriptions in the last three months (without using functions such as `MONTH`).
@@ -471,7 +471,7 @@ FROM Users<br>
 INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
 ORDER BY gastatutako_dirua_eurotan DESC;<br>
-
+![7](../imgdoc/DB/7.png)
 
 ### Exercise 8
 Total amount of money each user has spent on subscriptions, only for those who have spent more than €20.
@@ -486,7 +486,7 @@ INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
 WHERE (Plan.price * Subscription.duration) > 20<br>
 ORDER BY gastatutako_dirua_eurotan DESC;<br>
-
+![8](../imgdoc/DB/8.png)
 
 ### Exercise 9
 Total amount of money each user has spent on subscriptions, only for those who spent more than €20 and whose surname starts with A or B.
@@ -501,7 +501,7 @@ INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
 WHERE (Plan.price * Subscription.duration) > 20<br>
   AND (Users.name LIKE '% A%' OR Users.name LIKE '% B%');<br>
-
+![8](../imgdoc/DB/8.png)
 
 ### Exercise 10
 Total number of minutes watched on our platform. Reference: [MySQL TIMESTAMPDIFF](https://www.datacamp.com/es/doc/mysql/mysql-timestampdiff)
@@ -509,7 +509,7 @@ Total number of minutes watched on our platform. Reference: [MySQL TIMESTAMPDIFF
 SELECT <br>
     ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS guztira_ikusi_diren_minutuak<br>
 FROM Content_Users;<br>
-
+![10](../imgdoc/DB/10.png)
 
 ### Exercise 11
 Total number of minutes each user has watched in total.<br>
@@ -522,7 +522,7 @@ FROM Users<br>
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Users.IDuser, Users.name<br>
 ORDER BY ikusitako_minutuak DESC;<br>
-
+![11](../imgdoc/DB/11.png)
 
 ### Exercise 12
 How many minutes did the user who watched the most TV spend watching?
@@ -536,7 +536,7 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Users.IDuser, Users.name<br>
 ORDER BY minutu_maximoak DESC<br>
 LIMIT 1;<br>
-
+![12](../imgdoc/DB/12.png)
 
 ### Exercise 13
 Minimum minutes watched by a user.
@@ -550,7 +550,7 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Users.IDuser, Users.name<br>
 ORDER BY minutu_minimoak ASC<br>
 LIMIT 1;<br>
-
+![13](../imgdoc/DB/13.png)
 
 ### Exercise 14
 How many different pieces of content has each user watched?
@@ -563,7 +563,7 @@ FROM Users<br>
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Users.IDuser, Users.name<br>
 ORDER BY eduki_ezberdin_kopurua DESC;<br>
-
+![14](../imgdoc/DB/14.png)
 
 ### Exercise 15
 Total views by content type (films, documentaries, episodes).
@@ -577,7 +577,7 @@ INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
 LEFT JOIN Film ON Content.IDcontent = Film.IDcontent<br>
 LEFT JOIN Documentary ON Content.IDcontent = Documentary.IDcontent<br>
 LEFT JOIN Episodes ON Content.IDcontent = Episodes.IDcontent;<br>
-
+![15](../imgdoc/DB/15.png)
 
 ### Exercise 16 — Extra Queries
 
@@ -590,7 +590,7 @@ LEFT JOIN Content_Genre ON Genre.IDgenre = Content_Genre.IDgenre<br>
 LEFT JOIN Content ON Content_Genre.IDcontent = Content.IDcontent<br>
 GROUP BY Genre.IDgenre, Genre.name<br>
 ORDER BY eduki_kopurua DESC;<br>
-
+![16.1](../imgdoc/DB/16.1.png)
 
 #### 2. Number of views per user role (only roles with at least 1 view)
 SELECT <br>
@@ -602,7 +602,7 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Role.IDrole, Role.name<br>
 HAVING COUNT(Content_Users.IDcontent) >= 1<br>
 ORDER BY ikustaldi_kopurua DESC;<br>
-
+![16.2](../imgdoc/DB/16.2.png)
 
 #### 3. Number of users per subscription plan (only plans with at least 2 users)
 SELECT <br>
@@ -614,7 +614,7 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
 GROUP BY Plan.IDplan, Plan.name<br>
 HAVING COUNT(Users.IDuser) >= 2<br>
 ORDER BY erabiltzaile_kopurua DESC;<br>
-
+![16.3](../imgdoc/DB/16.3.png)
 
 #### 4. List of documentaries starting with 'A' or 'T' that received a 'Like'
 SELECT <br>
@@ -628,7 +628,7 @@ INNER JOIN Users ON Content_Users.IDuser = Users.IDuser<br>
 WHERE (Content.title LIKE 'A%' OR Content.title LIKE 'T%')<br>
   AND Content_Users.feedback = 'Like'<br>
 ORDER BY Content.title ASC;<br>
-
+![16.4](../imgdoc/DB/16.4.png)
 
 #### 5. Total number of views per payment method (including 0 views)
 SELECT <br>
@@ -639,7 +639,7 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
 LEFT JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
 GROUP BY Subscription.paying_method<br>
 ORDER BY ikustaldi_kopurua DESC;<br>
-
+![16.5](../imgdoc/DB/16.5.png)
 
 ---
 
