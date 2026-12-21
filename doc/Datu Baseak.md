@@ -360,7 +360,7 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback <br>
 - **INT**: Stores integer numbers without decimals (normally used on primary keys).
 - **UNIQUE**: Prevents duplicate values in a column.
 - **VARCHAR**: Limits the maximum number of characters allowed in a field.
-- **DECIMAL**: Designed for exact numeric values such as currency (`price`).
+- **DECIMAL**: Designed for exact numeric values such as currency (price).
 - **TEXT**: Used for long strings and full paragraphs.
 - **ALTER TABLE**: Modifies an existing table to add or drop columns/constraints.
 - **ADD FOREIGN KEY**: Creates a foreign key constraint.
@@ -369,7 +369,7 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback <br>
 - **ON DELETE CASCADE**: Automatically deletes child records when a parent record is removed.
 - **ON UPDATE CASCADE**: Automatically updates child records when a parent record is updated.
 - **NOT NULL**: Forces a column to always contain a value.
-- **CHECK**: Limits a column to only accept specific values (e.g., `minimum_age` can only be `-18` or `18`).
+- **CHECK**: Limits a column to only accept specific values (e.g., minimum_age can only be -18 or 18).
 
 ---
 
