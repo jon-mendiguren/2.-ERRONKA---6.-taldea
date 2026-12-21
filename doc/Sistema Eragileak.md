@@ -691,7 +691,7 @@ Domeinuko ekipoen eguneratzeak modu zentralizatuan kudeatzeko eta sareko banda-z
 
 Ondoren WSUS ahalbidetuko duen GPOa sortuko dugu gure ekipoen antolakuntza unitatean:
 
-![WSUS GPO](../imgdoc/sistemak/wsusgpo.png)
+![WSUS GPO](../imgdoc/sistemak/wsusGPO.png)
 ![WSUS GPO](../imgdoc/sistemak/gpo1.png)
 ![WSUS GPO](../imgdoc/sistemak/gpo2.png)
 
