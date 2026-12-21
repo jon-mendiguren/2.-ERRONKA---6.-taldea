@@ -83,7 +83,7 @@ RAID 5 bolumeneko diskoak hautatu ondoren, sistemak sortutako bolumen berrira er
 
 ![Imagen image_016.png](../imgdoc/sistemak/image_015.png)
 
-Azkenik, datuak gorde ahal izateko, bolumena formateatu da[cite: 12]. Horretarako, honako parametro hauek ezarri dira:
+Azkenik, datuak gorde ahal izateko, bolumena formateatu da. Horretarako, honako parametro hauek ezarri dira:
 
 * **Fitxategi-sistema:** `NTFS`
 * **Esleipen-unitatearen tamaina:** `Predeterminado`
@@ -135,31 +135,42 @@ Bukatzeko, faltan agertzen den diskoa kendu eta hasierako eskema berbera gelditz
 
 # Domeinua sortzen - UDG
 
+### Zergatik sortu da domeinu bat?
+
+Enpresaren sare-azpiegitura modu profesional, seguru eta eskalagarrian kudeatzeko, **Active Directory (AD DS)** oinarri duen domeinu bat ezartzea erabaki da. Sistema horrek honako abantaila nagusiak eskaintzen ditu:
+
+* **Kudeaketa zentralizatua:** Erabiltzaileak, taldeak, ordenagailuak eta baliabideak leku bakar batetik administratzen dira, makina bakoitza banan-banan konfiguratzeko beharra saihestuz.
+* **Segurtasun-politikak (GPO):** Talde-politiken bidez, sareko ekipo eta erabiltzaile guztiei segurtasun-arauak, murrizketak eta konfigurazio bateratuak aplika dakizkieke modu automatikoan.
+* **Baliabideetarako sarbide kontrolatua:** Langile bakoitzak bere sailari eta baimen-mailari dagozkion karpeta partekatuetara soilik sarbidea duela bermatzen da, informazioaren konfidentzialtasuna babestuz.
+* **Eskalagarritasuna eta antolaketa:** Enpresa hazten doan heinean, langile edo gailu berriak gehitzea oso azkarra eta erraza da, Antolakuntza Unitateen (OU) bidez egitura argi mantenduz.
+
 Active Directoryren domeinu-zerbitzuen (AD DS) rola aukeratu dugu, domeinua sortzeko behar dena.
 
-![Imagen image_026.png](../imgdoc/sistemak/image_025.png)
+![Imagen image_026.png](../imgdoc/sistemak/image_026.png)
 
-![Imagen image_027.png](../imgdoc/sistemak/image_026.png)
+Behin **Active Directory-ren domeinu-zerbitzuen (AD DS)** rola instalatuta, zerbitzaria domeinu-kontrolatzaile gisa sustatzeko morroia abiarazi da `UDG6` zerbitzarian. Hasierako urrats honetan, **baso berri bat gehitzea** (*Agregar un nuevo bosque*) hautatu da inplementazio-eragiketa gisa, eta enpresako sareko domeinu-erroaren izen moduan **`udg.local`** zehaztu da.
+
+![Imagen image_027.png](../imgdoc/sistemak/image_027.png)
 
 Domeinu-kontrolatzailea DNS zerbitzaria eta katalogo globala ere izango da. DSRM pasahitza ADa berreskuratzeko da eta “6Taldea” izatea erabaki dugu.
 
-![Imagen image_028.png](../imgdoc/sistemak/image_027.png)
+![Imagen image_028.png](../imgdoc/sistemak/image_028.png)
 
-![Imagen image_029.png](../imgdoc/sistemak/image_028.png)
-
-![Imagen image_030.png](../imgdoc/sistemak/image_029.png)
+![Imagen image_030.png](../imgdoc/sistemak/image_030.png)
 
 Aurrebaldintzak beteta: abisu batzuk daude, baina errorerik ez. Instalatzeko prest.
 
-![Imagen image_031.png](../imgdoc/sistemak/image_030.png)
+![Imagen image_031.png](../imgdoc/sistemak/image_031.png)
 
 Domeinua instalatu ondoren, domeinu barruan sartzea ahalbidetzen da zerbitzarian.
 
-![Imagen image_032.png](../imgdoc/sistemak/image_031.png)
+![Imagen image_032.png](../imgdoc/sistemak/image_032.png)
+
+## Domeinuko Antolakuntza Unitateak
 
 Ondoren domeinuko antolakuntza unitateen egitura garatu dugu:
 
-![Imagen image_033.png](../imgdoc/sistemak/image_032.png)
+![Imagen image_033.png](../imgdoc/sistemak/image_033.png)
 
 Lehendabizi erabiltzaileak eta ekipoak desberdintzea erabaki dugu. Erabiltzaileak hiru sail desberdinetan banatu digutu, hala nola, Zuzendaritza, IT eta Marketinen. Bakoitzean langile bat sartu dugu, gure erronkako enpresa gisa:
 
