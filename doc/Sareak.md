@@ -22,6 +22,7 @@ title: Sareak
 
 **Hirugarren bezeroa:"192.168.53.23"**
 
+
 ## Laburpena
 
 | Sarea | Ekipoak | Formula | Maskara | Hasiera | Amaiera |
@@ -36,7 +37,7 @@ title: Sareak
 
 Ondoren, sarearen eta routerren eskema orokorra diseinatu dugu. Eskema honetan, sare eta router bakoitzari dagozkion IP helbideak eta *Gateway*-ak zehaztu ditugu, baita zein routerrek izango duen NAT aktibatuta (**R3 - MikroTik**) eta zeintzuk funtzionatuko duten NAT gabe (**R2 eta R1 - Linksys**).
 
-![Sarearen eta routerren eskema](../imgdoc/sareak/planifikazioa.png)
+![Sarearen eta routerren eskema](../imgdoc/sareak/planifikaziosarea.png)
 
 ---
 
