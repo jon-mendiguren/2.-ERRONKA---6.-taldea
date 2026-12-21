@@ -184,8 +184,10 @@ ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);<br>
 ALTER TABLE Genre<br>
 ADD FOREIGN KEY (IDgenre_group) REFERENCES Genre(IDgenre);<br>
 
-
+## This is the design of our database on phpmyadmin:
 ---
+![](../imgdoc/DB/php.png)
+
 
 ## Populating the Database (AI Prompt)
 
