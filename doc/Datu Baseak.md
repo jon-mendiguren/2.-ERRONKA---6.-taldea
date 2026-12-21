@@ -650,7 +650,8 @@ ORDER BY ikustaldi_kopurua DESC;<br>
 To allow queries to the `udg_platform` database from another computer on the same local network, we configured the host computer as follows:
 
 1. **Find local IP address:** Run `ipconfig` on the host machine. Our IP address is `192.168.53.24`.
-2. **Create a remote MySQL user** in phpMyAdmin:
+![IP](../imgdoc/DB/ip.png)
+3. **Create a remote MySQL user** in phpMyAdmin:
 
 CREATE USER 'Markel_Zatika'@'%' IDENTIFIED BY '1234';<br>
 GRANT ALL PRIVILEGES ON udg_platform.* TO 'Markel_Zatika'@'%';<br>
