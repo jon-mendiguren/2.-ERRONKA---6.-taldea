@@ -136,7 +136,7 @@ CREATE TABLE Content_Genre ( <br>
     IDcontent int, <br>
     PRIMARY KEY (IDgenre, IDcontent) <br>
 );<br>
-`*
+
 
 ---
 
@@ -145,42 +145,42 @@ CREATE TABLE Content_Genre ( <br>
 Now, we will add the foreign keys to the SQL code:
 
 
--- 1. Subscription -> Plan
-ALTER TABLE Subscription
-ADD FOREIGN KEY (IDplan) REFERENCES Plan(IDplan);
+-- 1. Subscription -> Plan <br>
+ALTER TABLE Subscription<br>
+ADD FOREIGN KEY (IDplan) REFERENCES Plan(IDplan);<br>
 
 -- 2. Users -> Subscription & Role
-ALTER TABLE Users
-ADD FOREIGN KEY (IDsubscription) REFERENCES Subscription(IDsubscription),
-ADD FOREIGN KEY (IDrole) REFERENCES Role(IDrole);
+ALTER TABLE Users<br>
+ADD FOREIGN KEY (IDsubscription) REFERENCES Subscription(IDsubscription),<br>
+ADD FOREIGN KEY (IDrole) REFERENCES Role(IDrole);<br>
 
 -- 3. ISA Subtypes -> Content
-ALTER TABLE film
-ADD CONSTRAINT fk_film_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE; 
+ALTER TABLE film<br>
+ADD CONSTRAINT fk_film_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE; <br>
 
-ALTER TABLE documentary 
-ADD CONSTRAINT fk_doc_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE; 
+ALTER TABLE documentary <br>
+ADD CONSTRAINT fk_doc_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE; <br>
 
 ALTER TABLE episodes 
-ADD CONSTRAINT fk_ep_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE, 
-ADD CONSTRAINT fk_ep_season FOREIGN KEY (IDseason) REFERENCES serie_season(IDseason) ON DELETE CASCADE ON UPDATE CASCADE; 
+ADD CONSTRAINT fk_ep_content FOREIGN KEY (IDcontent) REFERENCES content(IDcontent) ON DELETE CASCADE ON UPDATE CASCADE, <br>
+ADD CONSTRAINT fk_ep_season FOREIGN KEY (IDseason) REFERENCES serie_season(IDseason) ON DELETE CASCADE ON UPDATE CASCADE; <br>
 
 -- 4. Junction Tables (N:M)
-ALTER TABLE Content_Role
-ADD FOREIGN KEY (IDrole) REFERENCES Role(IDrole),
-ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);
+ALTER TABLE Content_Role<br>
+ADD FOREIGN KEY (IDrole) REFERENCES Role(IDrole),<br>
+ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);<br>
 
-ALTER TABLE Content_Users
-ADD FOREIGN KEY (IDuser) REFERENCES Users(IDuser),
-ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);
+ALTER TABLE Content_Users<br>
+ADD FOREIGN KEY (IDuser) REFERENCES Users(IDuser),<br>
+ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);<br>
 
-ALTER TABLE Content_Genre
-ADD FOREIGN KEY (IDgenre) REFERENCES Genre(IDgenre),
-ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);
+ALTER TABLE Content_Genre<br>
+ADD FOREIGN KEY (IDgenre) REFERENCES Genre(IDgenre),<br>
+ADD FOREIGN KEY (IDcontent) REFERENCES Content(IDcontent);<br>
 
 -- 5. Genre Recursive Relationship (Subgenres)
-ALTER TABLE Genre
-ADD FOREIGN KEY (IDgenre_group) REFERENCES Genre(IDgenre);
+ALTER TABLE Genre<br>
+ADD FOREIGN KEY (IDgenre_group) REFERENCES Genre(IDgenre);<br>
 
 
 ---
@@ -273,80 +273,80 @@ Now we add restrictions to the database:
 USE UDG_Platform;
 
 -- UNIQUE constraints
-ALTER TABLE Plan ADD CONSTRAINT uq_plan_name UNIQUE (name);
-ALTER TABLE Role ADD CONSTRAINT uq_role_name UNIQUE (name);
-ALTER TABLE Users ADD CONSTRAINT uq_users_name UNIQUE (name);
-ALTER TABLE Users ADD CONSTRAINT uq_users_email UNIQUE (email);
+ALTER TABLE Plan ADD CONSTRAINT uq_plan_name UNIQUE (name);<br>
+ALTER TABLE Role ADD CONSTRAINT uq_role_name UNIQUE (name);<br>
+ALTER TABLE Users ADD CONSTRAINT uq_users_name UNIQUE (name);<br>
+ALTER TABLE Users ADD CONSTRAINT uq_users_email UNIQUE (email);<br>
 
 -- NOT NULL & DEFAULT constraints
-ALTER TABLE Plan MODIFY name varchar(50) NOT NULL;
-ALTER TABLE Plan MODIFY price decimal(10,2) NOT NULL;
+ALTER TABLE Plan MODIFY name varchar(50) NOT NULL;<br>
+ALTER TABLE Plan MODIFY price decimal(10,2) NOT NULL;<br>
 
-ALTER TABLE Role MODIFY name varchar(50) NOT NULL;
+ALTER TABLE Role MODIFY name varchar(50) NOT NULL;<br>
 
-ALTER TABLE Subscription MODIFY IDplan int NOT NULL;
-ALTER TABLE Subscription MODIFY paying_method varchar(50) NOT NULL;
-ALTER TABLE Subscription MODIFY renew_type varchar(50) NOT NULL DEFAULT 'Automatic';
-ALTER TABLE Subscription MODIFY duration int NOT NULL;
-ALTER TABLE Subscription MODIFY date_start date NOT NULL;
+ALTER TABLE Subscription MODIFY IDplan int NOT NULL;<br>
+ALTER TABLE Subscription MODIFY paying_method varchar(50) NOT NULL;<br>
+ALTER TABLE Subscription MODIFY renew_type varchar(50) NOT NULL DEFAULT 'Automatic';<br>
+ALTER TABLE Subscription MODIFY duration int NOT NULL;<br>
+ALTER TABLE Subscription MODIFY date_start date NOT NULL;<br>
 
-ALTER TABLE Users MODIFY IDsubscription int NOT NULL;
-ALTER TABLE Users MODIFY IDrole int NOT NULL;
-ALTER TABLE Users MODIFY name varchar(30) NOT NULL;
-ALTER TABLE Users MODIFY password varchar(50) NOT NULL;
-ALTER TABLE Users MODIFY date_of_birth date NOT NULL;
-ALTER TABLE Users MODIFY date_of_creation date NOT NULL;
-ALTER TABLE Users MODIFY email varchar(100) NOT NULL;
+ALTER TABLE Users MODIFY IDsubscription int NOT NULL;<br>
+ALTER TABLE Users MODIFY IDrole int NOT NULL;<br>
+ALTER TABLE Users MODIFY name varchar(30) NOT NULL;<br>
+ALTER TABLE Users MODIFY password varchar(50) NOT NULL;<br>
+ALTER TABLE Users MODIFY date_of_birth date NOT NULL;<br>
+ALTER TABLE Users MODIFY date_of_creation date NOT NULL;<br>
+ALTER TABLE Users MODIFY email varchar(100) NOT NULL;<br>
 
-ALTER TABLE Content MODIFY title varchar(80) NOT NULL;
-ALTER TABLE Content MODIFY minimum_age int NOT NULL;
-ALTER TABLE Content MODIFY duration int NOT NULL DEFAULT 0;
+ALTER TABLE Content MODIFY title varchar(80) NOT NULL;<br>
+ALTER TABLE Content MODIFY minimum_age int NOT NULL;<br>
+ALTER TABLE Content MODIFY duration int NOT NULL DEFAULT 0;<br>
 
-ALTER TABLE Serie_Season MODIFY title varchar(80) NOT NULL;
+ALTER TABLE Serie_Season MODIFY title varchar(80) NOT NULL;<br>
 
-ALTER TABLE Genre MODIFY name varchar(50) NOT NULL;
+ALTER TABLE Genre MODIFY name varchar(50) NOT NULL;<br>
 
-ALTER TABLE Episodes MODIFY IDseason int NOT NULL;
+ALTER TABLE Episodes MODIFY IDseason int NOT NULL;<br>
 
-ALTER TABLE Content_Users MODIFY stop_mark int NOT NULL DEFAULT 0;
-ALTER TABLE Content_Users MODIFY feedback varchar(255) NOT NULL DEFAULT 'No feedback';
+ALTER TABLE Content_Users MODIFY stop_mark int NOT NULL DEFAULT 0;<br>
+ALTER TABLE Content_Users MODIFY feedback varchar(255) NOT NULL DEFAULT 'No feedback';<br>
 
 -- CHECK constraints
-ALTER TABLE Plan ADD CONSTRAINT chk_plan_name 
-    CHECK (name IN ('Individual_Basic', 'Individual_Premium', 'Familiar_Basic', 'Familiar_Premium'));
-ALTER TABLE Plan ADD CONSTRAINT chk_plan_price 
-    CHECK (price > 0);
+ALTER TABLE Plan ADD CONSTRAINT chk_plan_name <br>
+    CHECK (name IN ('Individual_Basic', 'Individual_Premium', 'Familiar_Basic', 'Familiar_Premium'));<br>
+ALTER TABLE Plan ADD CONSTRAINT chk_plan_price <br>
+    CHECK (price > 0);<br>
 
 ALTER TABLE Role ADD CONSTRAINT chk_role_name 
-    CHECK (name IN ('Adults', 'Kids'));
+    CHECK (name IN ('Adults', 'Kids'));<br>
 
 ALTER TABLE Subscription ADD CONSTRAINT chk_sub_payment 
-    CHECK (paying_method IN ('Credit Card', 'Debit Card', 'Electronic Wallets', 'Cryptocurrencies'));
-ALTER TABLE Subscription ADD CONSTRAINT chk_sub_renew 
-    CHECK (renew_type IN ('Automatic', 'Manual'));
-ALTER TABLE Subscription ADD CONSTRAINT chk_sub_duration 
-    CHECK (duration >= 1 AND duration <= 12);
-ALTER TABLE Subscription ADD CONSTRAINT chk_sub_date_start 
-    CHECK (date_start >= '2026-02-02');
+    CHECK (paying_method IN ('Credit Card', 'Debit Card', 'Electronic Wallets', 'Cryptocurrencies'));<br>
+ALTER TABLE Subscription ADD CONSTRAINT chk_sub_renew <br>
+    CHECK (renew_type IN ('Automatic', 'Manual'));<br>
+ALTER TABLE Subscription ADD CONSTRAINT chk_sub_duration <br>
+    CHECK (duration >= 1 AND duration <= 12);<br>
+ALTER TABLE Subscription ADD CONSTRAINT chk_sub_date_start <br>
+    CHECK (date_start >= '2026-02-02');<br>
 
-ALTER TABLE Users ADD CONSTRAINT chk_users_name_len 
-    CHECK (CHAR_LENGTH(name) <= 20);
-ALTER TABLE Users ADD CONSTRAINT chk_users_pass_len 
-    CHECK (CHAR_LENGTH(password) <= 20);
-ALTER TABLE Users ADD CONSTRAINT chk_users_dob 
-    CHECK (date_of_birth >= '1926-02-02');
-ALTER TABLE Users ADD CONSTRAINT chk_users_doc 
-    CHECK (date_of_creation >= '2026-02-02');
+ALTER TABLE Users ADD CONSTRAINT chk_users_name_len <br>
+    CHECK (CHAR_LENGTH(name) <= 20);<br>
+ALTER TABLE Users ADD CONSTRAINT chk_users_pass_len <br>
+    CHECK (CHAR_LENGTH(password) <= 20);<br>
+ALTER TABLE Users ADD CONSTRAINT chk_users_dob <br>
+    CHECK (date_of_birth >= '1926-02-02');<br>
+ALTER TABLE Users ADD CONSTRAINT chk_users_doc <br>
+    CHECK (date_of_creation >= '2026-02-02');<br>
 
-ALTER TABLE Content ADD CONSTRAINT chk_content_age 
-    CHECK (minimum_age IN (-18, 18));
-ALTER TABLE Content ADD CONSTRAINT chk_content_duration 
-    CHECK (duration >= 0 AND duration <= 86400);
+ALTER TABLE Content ADD CONSTRAINT chk_content_age <br>
+    CHECK (minimum_age IN (-18, 18));<br>
+ALTER TABLE Content ADD CONSTRAINT chk_content_duration <br>
+    CHECK (duration >= 0 AND duration <= 86400);<br>
 
-ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_stop_mark 
-    CHECK (stop_mark >= 0);
-ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback 
-    CHECK (feedback IN ('Like', 'Dislike', 'No feedback'));
+ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_stop_mark <br>
+    CHECK (stop_mark >= 0);<br>
+ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback <br>
+    CHECK (feedback IN ('Like', 'Dislike', 'No feedback'));<br>
 
 
 ### Explanations
@@ -376,267 +376,267 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback
 Extract information about the series in your database (`content_id`, episode title, episode details, series season or title, series name).
 
 
-SELECT 
-    Content.IDcontent AS edukiaren_id, 
-    Content.title AS kapituloaren_tituloa, 
-    Content.summary AS kapituloaren_xehetasunak,
-    Serie_Season.IDseason AS seriearen_denboraldia_id, 
-    Serie_Season.title AS seriearen_izena_eta_denboraldia 
-FROM Content 
-INNER JOIN Episodes ON Content.IDcontent = Episodes.IDcontent 
-INNER JOIN Serie_Season ON Episodes.IDseason = Serie_Season.IDseason;
+SELECT <br>
+    Content.IDcontent AS edukiaren_id, <br>
+    Content.title AS kapituloaren_tituloa, <br>
+    Content.summary AS kapituloaren_xehetasunak,<br>
+    Serie_Season.IDseason AS seriearen_denboraldia_id, <br>
+    Serie_Season.title AS seriearen_izena_eta_denboraldia <br>
+FROM Content <br>
+INNER JOIN Episodes ON Content.IDcontent = Episodes.IDcontent <br>
+INNER JOIN Serie_Season ON Episodes.IDseason = Serie_Season.IDseason;<br>
 
 ![1](imgdoc/DB/1.png)
 
 ### Exercise 2
 Total number of views made by each user.
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
-FROM Users
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Users.IDuser, Users.name
-ORDER BY ikustaldi_kopurua DESC;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua<br>
+FROM Users<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Users.IDuser, Users.name<br>
+ORDER BY ikustaldi_kopurua DESC;<br>
 
 
 ### Exercise 3
 List all the content, ordered by views from highest to lowest (only the five most viewed).
 
 SELECT 
-    Content.IDcontent,
-    Content.title AS edukia,
-    COUNT(Content_Users.IDuser) AS ikustaldi_kopurua
-FROM Content
-INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
-GROUP BY Content.IDcontent, Content.title
-ORDER BY ikustaldi_kopurua DESC
-LIMIT 5;
+    Content.IDcontent,<br>
+    Content.title AS edukia,<br>
+    COUNT(Content_Users.IDuser) AS ikustaldi_kopurua<br>
+FROM Content<br>
+INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
+GROUP BY Content.IDcontent, Content.title<br>
+ORDER BY ikustaldi_kopurua DESC<br>
+LIMIT 5;<br>
 
 
 ### Exercise 4
 List of all contents that have 0 views.
 
-SELECT 
-    Content.IDcontent,
-    Content.title AS edukia,
-    COUNT(Content_Users.IDuser) AS ikustaldi_kopurua
-FROM Content
-INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
-GROUP BY Content.IDcontent, Content.title
-HAVING COUNT(Content_Users.IDuser) = 0;
+SELECT <br>
+    Content.IDcontent,<br>
+    Content.title AS edukia,<br>
+    COUNT(Content_Users.IDuser) AS ikustaldi_kopurua<br>
+FROM Content<br>
+INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
+GROUP BY Content.IDcontent, Content.title<br>
+HAVING COUNT(Content_Users.IDuser) = 0;<br>
 
 
 ### Exercise 5
 Number of views per subscription plan.
 
-SELECT 
-    Plan.IDplan,
-    Plan.name AS plana,
-    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
-FROM Plan
-INNER JOIN Subscription ON Plan.IDplan = Subscription.IDplan
-INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Plan.IDplan, Plan.name
-ORDER BY ikustaldi_kopurua DESC;
+SELECT <br>
+    Plan.IDplan,<br>
+    Plan.name AS plana,<br>
+    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua<br>
+FROM Plan<br>
+INNER JOIN Subscription ON Plan.IDplan = Subscription.IDplan<br>
+INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Plan.IDplan, Plan.name<br>
+ORDER BY ikustaldi_kopurua DESC;<br>
 
 
 ### Exercise 6
 List of users whose subscription is expired or inactive.
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    Subscription.date_start AS hasiera_data,
-    Subscription.duration AS hilabeteak,
-    DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) AS amaiera_data
-FROM Users
-INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
-WHERE DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) < CURDATE();
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    Subscription.date_start AS hasiera_data,<br>
+    Subscription.duration AS hilabeteak,<br>
+    DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) AS amaiera_data<br>
+FROM Users<br>
+INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
+WHERE DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) < CURDATE();<br>
 
 
 ### Exercise 7
 Total amount of money each user has spent on subscriptions in the last three months (without using functions such as `MONTH`).
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    Plan.name AS plana,
-    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan
-FROM Users
-INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
-INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
-ORDER BY gastatutako_dirua_eurotan DESC;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    Plan.name AS plana,<br>
+    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan<br>
+FROM Users<br>
+INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
+INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
+ORDER BY gastatutako_dirua_eurotan DESC;<br>
 
 
 ### Exercise 8
 Total amount of money each user has spent on subscriptions, only for those who have spent more than €20.
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    Plan.name AS plana,
-    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan
-FROM Users
-INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
-INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
-WHERE (Plan.price * Subscription.duration) > 20
-ORDER BY gastatutako_dirua_eurotan DESC;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    Plan.name AS plana,<br>
+    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan<br>
+FROM Users<br>
+INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
+INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
+WHERE (Plan.price * Subscription.duration) > 20<br>
+ORDER BY gastatutako_dirua_eurotan DESC;<br>
 
 
 ### Exercise 9
 Total amount of money each user has spent on subscriptions, only for those who spent more than €20 and whose surname starts with A or B.
 
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan
-FROM Users
-INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
-INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
-WHERE (Plan.price * Subscription.duration) > 20
-  AND (Users.name LIKE '% A%' OR Users.name LIKE '% B%');
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    (Plan.price * Subscription.duration) AS gastatutako_dirua_eurotan<br>
+FROM Users<br>
+INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription<br>
+INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan<br>
+WHERE (Plan.price * Subscription.duration) > 20<br>
+  AND (Users.name LIKE '% A%' OR Users.name LIKE '% B%');<br>
 
 
 ### Exercise 10
 Total number of minutes watched on our platform. Reference: [MySQL TIMESTAMPDIFF](https://www.datacamp.com/es/doc/mysql/mysql-timestampdiff)
 
-SELECT 
-    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS guztira_ikusi_diren_minutuak
-FROM Content_Users;
+SELECT <br>
+    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS guztira_ikusi_diren_minutuak<br>
+FROM Content_Users;<br>
 
 
 ### Exercise 11
-Total number of minutes each user has watched in total.
+Total number of minutes each user has watched in total.<br>
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS ikusitako_minutuak
-FROM Users
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Users.IDuser, Users.name
-ORDER BY ikusitako_minutuak DESC;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS ikusitako_minutuak<br>
+FROM Users<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Users.IDuser, Users.name<br>
+ORDER BY ikusitako_minutuak DESC;<br>
 
 
 ### Exercise 12
 How many minutes did the user who watched the most TV spend watching?
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS minutu_maximoak
-FROM Users
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Users.IDuser, Users.name
-ORDER BY minutu_maximoak DESC
-LIMIT 1;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS minutu_maximoak<br>
+FROM Users<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Users.IDuser, Users.name<br>
+ORDER BY minutu_maximoak DESC<br>
+LIMIT 1;<br>
 
 
 ### Exercise 13
 Minimum minutes watched by a user.
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    COALESCE(ROUND(SUM(Content_Users.stop_mark) / 60, 2), 0) AS minutu_minimoak
-FROM Users
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Users.IDuser, Users.name
-ORDER BY minutu_minimoak ASC
-LIMIT 1;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    COALESCE(ROUND(SUM(Content_Users.stop_mark) / 60, 2), 0) AS minutu_minimoak<br>
+FROM Users<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Users.IDuser, Users.name<br>
+ORDER BY minutu_minimoak ASC<br>
+LIMIT 1;<br>
 
 
 ### Exercise 14
 How many different pieces of content has each user watched?
 
-SELECT 
-    Users.IDuser,
-    Users.name AS erabiltzailea,
-    COUNT(DISTINCT Content_Users.IDcontent) AS eduki_ezberdin_kopurua
-FROM Users
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Users.IDuser, Users.name
-ORDER BY eduki_ezberdin_kopurua DESC;
+SELECT <br>
+    Users.IDuser,<br>
+    Users.name AS erabiltzailea,<br>
+    COUNT(DISTINCT Content_Users.IDcontent) AS eduki_ezberdin_kopurua<br>
+FROM Users<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Users.IDuser, Users.name<br>
+ORDER BY eduki_ezberdin_kopurua DESC;<br>
 
 
 ### Exercise 15
 Total views by content type (films, documentaries, episodes).
 
 SELECT 
-    COUNT(Film.IDcontent) AS film_ikustaldiak,
-    COUNT(Documentary.IDcontent) AS dokumental_ikustaldiak,
-    COUNT(Episodes.IDcontent) AS kapitulu_ikustaldiak
-FROM Content
-INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
-LEFT JOIN Film ON Content.IDcontent = Film.IDcontent
-LEFT JOIN Documentary ON Content.IDcontent = Documentary.IDcontent
-LEFT JOIN Episodes ON Content.IDcontent = Episodes.IDcontent;
+    COUNT(Film.IDcontent) AS film_ikustaldiak,<br>
+    COUNT(Documentary.IDcontent) AS dokumental_ikustaldiak,<br>
+    COUNT(Episodes.IDcontent) AS kapitulu_ikustaldiak<br>
+FROM Content<br>
+INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
+LEFT JOIN Film ON Content.IDcontent = Film.IDcontent<br>
+LEFT JOIN Documentary ON Content.IDcontent = Documentary.IDcontent<br>
+LEFT JOIN Episodes ON Content.IDcontent = Episodes.IDcontent;<br>
 
 
 ### Exercise 16 — Extra Queries
 
 #### 1. Number of contents per genre (including genres with 0 contents)
-SELECT 
-    Genre.name AS generoa,
-    COUNT(Content.IDcontent) AS eduki_kopurua
-FROM Genre
-LEFT JOIN Content_Genre ON Genre.IDgenre = Content_Genre.IDgenre
-LEFT JOIN Content ON Content_Genre.IDcontent = Content.IDcontent
-GROUP BY Genre.IDgenre, Genre.name
-ORDER BY eduki_kopurua DESC;
+SELECT <br>
+    Genre.name AS generoa,<br>
+    COUNT(Content.IDcontent) AS eduki_kopurua<br>
+FROM Genre<br>
+LEFT JOIN Content_Genre ON Genre.IDgenre = Content_Genre.IDgenre<br>
+LEFT JOIN Content ON Content_Genre.IDcontent = Content.IDcontent<br>
+GROUP BY Genre.IDgenre, Genre.name<br>
+ORDER BY eduki_kopurua DESC;<br>
 
 
 #### 2. Number of views per user role (only roles with at least 1 view)
-SELECT 
-    Role.name AS rola,
-    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
-FROM Role
-INNER JOIN Users ON Role.IDrole = Users.IDrole
-INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Role.IDrole, Role.name
-HAVING COUNT(Content_Users.IDcontent) >= 1
-ORDER BY ikustaldi_kopurua DESC;
+SELECT <br>
+    Role.name AS rola,<br>
+    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua<br>
+FROM Role<br>
+INNER JOIN Users ON Role.IDrole = Users.IDrole<br>
+INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Role.IDrole, Role.name<br>
+HAVING COUNT(Content_Users.IDcontent) >= 1<br>
+ORDER BY ikustaldi_kopurua DESC;<br>
 
 
 #### 3. Number of users per subscription plan (only plans with at least 2 users)
-SELECT 
-    Plan.name AS plana,
-    COUNT(Users.IDuser) AS erabiltzaile_kopurua
-FROM Plan
-INNER JOIN Subscription ON Plan.IDplan = Subscription.IDplan
-INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
-GROUP BY Plan.IDplan, Plan.name
-HAVING COUNT(Users.IDuser) >= 2
-ORDER BY erabiltzaile_kopurua DESC;
+SELECT <br>
+    Plan.name AS plana,<br>
+    COUNT(Users.IDuser) AS erabiltzaile_kopurua<br>
+FROM Plan<br>
+INNER JOIN Subscription ON Plan.IDplan = Subscription.IDplan<br>
+INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
+GROUP BY Plan.IDplan, Plan.name<br>
+HAVING COUNT(Users.IDuser) >= 2<br>
+ORDER BY erabiltzaile_kopurua DESC;<br>
 
 
 #### 4. List of documentaries starting with 'A' or 'T' that received a 'Like'
-SELECT 
-    Content.title AS dokumentala,
-    Users.name AS erabiltzailea,
-    Content_Users.feedback AS balorazioa
-FROM Documentary
-INNER JOIN Content ON Documentary.IDcontent = Content.IDcontent
-INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
-INNER JOIN Users ON Content_Users.IDuser = Users.IDuser
-WHERE (Content.title LIKE 'A%' OR Content.title LIKE 'T%')
-  AND Content_Users.feedback = 'Like'
-ORDER BY Content.title ASC;
+SELECT <br>
+    Content.title AS dokumentala,<br>
+    Users.name AS erabiltzailea,<br>
+    Content_Users.feedback AS balorazioa<br>
+FROM Documentary<br>
+INNER JOIN Content ON Documentary.IDcontent = Content.IDcontent<br>
+INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent<br>
+INNER JOIN Users ON Content_Users.IDuser = Users.IDuser<br>
+WHERE (Content.title LIKE 'A%' OR Content.title LIKE 'T%')<br>
+  AND Content_Users.feedback = 'Like'<br>
+ORDER BY Content.title ASC;<br>
 
 
 #### 5. Total number of views per payment method (including 0 views)
-SELECT 
-    Subscription.paying_method AS ordainketa_metodoa,
-    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
-FROM Subscription
-INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
-LEFT JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
-GROUP BY Subscription.paying_method
-ORDER BY ikustaldi_kopurua DESC;
+SELECT <br>
+    Subscription.paying_method AS ordainketa_metodoa,<br>
+    COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua<br>
+FROM Subscription<br>
+INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription<br>
+LEFT JOIN Content_Users ON Users.IDuser = Content_Users.IDuser<br>
+GROUP BY Subscription.paying_method<br>
+ORDER BY ikustaldi_kopurua DESC;<br>
 
 
 ---
@@ -648,9 +648,9 @@ To allow queries to the `udg_platform` database from another computer on the sam
 1. **Find local IP address:** Run `ipconfig` on the host machine. Our IP address is `192.168.53.24`.
 2. **Create a remote MySQL user** in phpMyAdmin:
 
-CREATE USER 'Markel_Zatika'@'%' IDENTIFIED BY '1234';
-GRANT ALL PRIVILEGES ON udg_platform.* TO 'Markel_Zatika'@'%';
-FLUSH PRIVILEGES;
+CREATE USER 'Markel_Zatika'@'%' IDENTIFIED BY '1234';<br>
+GRANT ALL PRIVILEGES ON udg_platform.* TO 'Markel_Zatika'@'%';<br>
+FLUSH PRIVILEGES;<br>
 
 
 3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find `bind-address` and change it to `0.0.0.0`.
@@ -667,23 +667,23 @@ mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
 ### Transaction 1 — Ane Etxebarria
 Registers the user **Ane Etxebarria** (`ane.etxebarria@udg.eus`, born `2000-05-15`) with role `1` and assigns her a new subscription to the `Familiar_Premium` plan (`IDplan = 4`).
 
-START TRANSACTION;
-INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)
-VALUES (4, '2026-12-18', 1, 'Credit Card', 'Automatic');
-INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)
-VALUES ('Ane Etxebarria', 'ane.etxebarria@udg.eus', '1234', '2000-05-15', '2026-12-18', 1, LAST_INSERT_ID());
-COMMIT;
+START TRANSACTION;<br>
+INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
+VALUES (4, '2026-12-18', 1, 'Credit Card', 'Automatic');<br>
+INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
+VALUES ('Ane Etxebarria', 'ane.etxebarria@udg.eus', '1234', '2000-05-15', '2026-12-18', 1, LAST_INSERT_ID());<br>
+COMMIT;<br>
 
 
 ### Transaction 2 — Mikel Agirre
 Registers the user **Mikel Agirre** (`mikel.agirre@udg.eus`, born `1998-09-22`) with role `1` and assigns him a new subscription to the `Individual_Premium` plan (`IDplan = 2`).
 
-START TRANSACTION;
-INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)
-VALUES (2, '2026-12-18', 12, 'Credit Card', 'Manual');
-INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)
-VALUES ('Mikel Agirre', 'mikel.agirre@udg.eus', '5678', '1998-09-22', '2026-12-18', 1, LAST_INSERT_ID());
-COMMIT;
+START TRANSACTION;<br>
+INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)<br>
+VALUES (2, '2026-12-18', 12, 'Credit Card', 'Manual');<br>
+INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)<br>
+VALUES ('Mikel Agirre', 'mikel.agirre@udg.eus', '5678', '1998-09-22', '2026-12-18', 1, LAST_INSERT_ID());<br>
+COMMIT;<br>
 
 
 ---
@@ -692,8 +692,8 @@ COMMIT;
 
 To test deleting from a parent table related to a child table (`Users`), we try to delete subscription `15`:
 
-DELETE FROM Subscription
-WHERE IDsubscription = 15;
+DELETE FROM Subscription<br>
+WHERE IDsubscription = 15;<br>
 
 
 The database blocks deleting subscription `15` from the parent table (`Subscription`) because at least one user in the child table (`Users`) is currently using it via the foreign key `fk_user_sub`. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when `ON DELETE CASCADE` is not set), protecting related data to prevent orphan users.
