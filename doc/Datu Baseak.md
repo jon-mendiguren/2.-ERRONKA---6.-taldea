@@ -49,93 +49,93 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 
 
 CREATE TABLE Plan ( <br>
-    IDplan int AUTO_INCREMENT PRIMARY KEY, 
-    name UNIQUE varchar(50), 
-    price decimal(10,2), 
-    description text 
+    IDplan int AUTO_INCREMENT PRIMARY KEY, <br>
+    name UNIQUE varchar(50), <br>
+    price decimal(10,2), <br>
+    description text <br>
 );
 
 
-We used the same structure to create every table:
+We used the same structure to create every table: 
 
 
-CREATE TABLE Role ( 
-    IDrole int AUTO_INCREMENT PRIMARY KEY, 
-    name UNIQUE varchar(50) 
+CREATE TABLE Role ( <br>
+    IDrole int AUTO_INCREMENT PRIMARY KEY, <br>
+    name UNIQUE varchar(50) <br>
+); <br>
+
+CREATE TABLE Content ( <br>
+    IDcontent int AUTO_INCREMENT PRIMARY KEY, <br>
+    title varchar(80), <br>
+    minimum_age int, <br>
+    duration int, <br>
+    summary text <br>
 ); 
 
-CREATE TABLE Content ( 
-    IDcontent int AUTO_INCREMENT PRIMARY KEY, 
-    title varchar(80), 
-    minimum_age int, 
-    duration int, 
-    summary text 
+CREATE TABLE Serie_Season ( <br>
+    IDseason int AUTO_INCREMENT PRIMARY KEY, <br>
+    title varchar(80) <br>
 ); 
 
-CREATE TABLE Serie_Season ( 
-    IDseason int AUTO_INCREMENT PRIMARY KEY, 
-    title varchar(80) 
+CREATE TABLE Genre ( <br>
+    IDgenre int AUTO_INCREMENT PRIMARY KEY, <br>
+    IDgenre_group int,<br>
+    name UNIQUE varchar(50)<br>
+); <br>
+
+CREATE TABLE Subscription ( <br>
+    IDsubscription int AUTO_INCREMENT PRIMARY KEY, <br>
+    IDplan int, <br>
+    paying_method varchar(50),<br>
+    renew_type varchar(50), <br>
+    duration int, <br>
+    date_start date <br>
 ); 
 
-CREATE TABLE Genre ( 
-    IDgenre int AUTO_INCREMENT PRIMARY KEY, 
-    IDgenre_group int,
-    name UNIQUE varchar(50)
-); 
+CREATE TABLE Users ( <br>
+    IDuser int AUTO_INCREMENT PRIMARY KEY, <br>
+    IDsubscription int, <br>
+    IDrole int, <br>
+    name UNIQUE varchar(30),<br>
+    password varchar(50),<br>
+    date_of_birth date, <br>
+    date_of_creation date, <br>
+    email varchar(100) <br>
+); <br>
 
-CREATE TABLE Subscription ( 
-    IDsubscription int AUTO_INCREMENT PRIMARY KEY, 
-    IDplan int, 
-    paying_method varchar(50),
-    renew_type varchar(50), 
-    duration int, 
-    date_start date 
-); 
+CREATE TABLE Film ( <br>
+    IDcontent int PRIMARY KEY <br>
+); <br>
 
-CREATE TABLE Users ( 
-    IDuser int AUTO_INCREMENT PRIMARY KEY, 
-    IDsubscription int, 
-    IDrole int, 
-    name UNIQUE varchar(30),
-    password varchar(50),
-    date_of_birth date, 
-    date_of_creation date, 
-    email varchar(100) 
-); 
+CREATE TABLE Documentary ( <br>
+    IDcontent int PRIMARY KEY<br>
+); <br>
 
-CREATE TABLE Film ( 
-    IDcontent int PRIMARY KEY 
-); 
+CREATE TABLE Episodes ( <br>
+    IDcontent int PRIMARY KEY, <br>
+    IDseason int <br>
+); <br>
 
-CREATE TABLE Documentary ( 
-    IDcontent int PRIMARY KEY
-); 
+CREATE TABLE Content_Role ( <br>
+    IDrole int, <br>
+    IDcontent int, <br>
+    PRIMARY KEY (IDrole, IDcontent) <br>
+); <br>
 
-CREATE TABLE Episodes ( 
-    IDcontent int PRIMARY KEY, 
-    IDseason int 
-); 
+CREATE TABLE Content_Users ( <br>
+    IDuser int, <br>
+    IDcontent int, <br>
+    time_stamp varchar(50),<br>
+    stop_mark int,<br>
+    feedback varchar(255), <br>
+    PRIMARY KEY (IDuser, IDcontent, time_stamp) <br>
+); <br>
 
-CREATE TABLE Content_Role ( 
-    IDrole int, 
-    IDcontent int, 
-    PRIMARY KEY (IDrole, IDcontent) 
-); 
-
-CREATE TABLE Content_Users ( 
-    IDuser int, 
-    IDcontent int, 
-    time_stamp varchar(50),
-    stop_mark int,
-    feedback varchar(255), 
-    PRIMARY KEY (IDuser, IDcontent, time_stamp) 
-); 
-
-CREATE TABLE Content_Genre ( 
-    IDgenre int, 
-    IDcontent int, 
-    PRIMARY KEY (IDgenre, IDcontent) 
-);
+CREATE TABLE Content_Genre ( <br>
+    IDgenre int, <br>
+    IDcontent int, <br>
+    PRIMARY KEY (IDgenre, IDcontent) <br>
+);<br>
 `*
 
 ---
