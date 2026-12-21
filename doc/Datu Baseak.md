@@ -659,8 +659,13 @@ FLUSH PRIVILEGES;<br>
 
 
 3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find `bind-address` and change it to `0.0.0.0`.
-4. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: `3306` → **Allow the connection** → Name it `MySQL 3306`.
-5. **Connect from another computer** on the same network using the XAMPP MySQL shell:
+![XAMPP](../imgdoc/DB/xampp.png)
+![myini](../imgdoc/DB/myini.png)
+5. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: `3306` → **Allow the connection** → Name it `MySQL 3306`.
+![Firewall](../imgdoc/DB/fire_1.png)
+![Firewall](../imgdoc/DB/fire_2.png)
+![Firewall](../imgdoc/DB/fire_3.png)
+7. **Connect from another computer** on the same network using the XAMPP MySQL shell:
 
 mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
 
