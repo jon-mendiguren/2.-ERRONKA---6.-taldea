@@ -27,17 +27,17 @@ This is our previous E/R diagram.
 | :--- | :--- | :--- | :--- |
 | **Plan** | IDplanSS | — | name, price, description |
 | **Subscription** | IDsubscription | IDplan | paying method, renew type, duration, date start |
-| **Users** | `IDuser` | IDsubscription, IDrole | Name, password, date of birth, date of creation, email |
-| **Role** | `IDrole` | — | `Name` |
-| **Content** | `IDcontent` | — | `title`, `minimun age`, `duration`, `sumary` |
-| **Film** | `IDcontent` | `IDcontent` | — |
-| **Documentary** | `IDcontent` | `IDcontent` | — |
-| **Episodes** | `IDcontent` | `IDcontent`, `IDseason` | — |
-| **Serie / season** | `IDseason` | — | `title` |
-| **Content + role** | `IDrole`, `IDcontent` | `IDrole`, `IDcontent` | — |
-| **Content + users** | `IDusers`, `IDcontent`, `time stamp`, `stop mark`, `feedback` | `IDusers`, `IDcontent` | — |
-| **Content + Genre** | `IDGenre`, `IDcontent` | `IDGenre`, `IDcontent` | — |
-| **Genre** | `IDgenre` | `IDgenre(Group)` | `name` |
+| **Users** | IDuser | IDsubscription, IDrole | Name, password, date of birth, date of creation, email |
+| **Role** | IDrole | — | Name |
+| **Content** | IDcontent | — | title, minimun age, duration, sumary |
+| **Film** | IDcontent | IDcontent | — |
+| **Documentary** | IDcontent | IDcontent | — |
+| **Episodes** | IDcontent | IDcontent, IDseason | — |
+| **Serie / season** | IDseason | — | title |
+| **Content + role** | IDrole, IDcontent | IDrole, IDcontent | — |
+| **Content + users** | IDusers, IDcontent, time stamp, stop mark, feedback | IDusers, IDcontent | — |
+| **Content + Genre** | IDGenre, IDcontent | IDGenre, IDcontent | — |
+| **Genre** | IDgenre | IDgenre(Group) | name |
 
 And this is our previous Access database: [Google Drive Link](https://drive.google.com/file/d/1aKd9oj-p5mWh4nuOMT4a-Abts5O2C_e6/view?usp=drive_link)
 
