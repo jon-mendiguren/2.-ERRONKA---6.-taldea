@@ -476,7 +476,7 @@ Segurtasun-neurri gisa, Marketing saileko erabiltzaileei Kontrol Panela eta Sist
 
 Ruta: Configuración de usuario > Directivas > Plantillas administrativas > Panel de control.
 
-![Imagen image_099.png](../imgdoc/sistemak/image_098.png)
+![Imagen image_099.png](../imgdoc/sistemak/GPO-MKT.png)
 
 Irudian ikusten den bezala, jon erabiltzailea irekitzen saiatzean sistemak ukapen-mezua erakusten du.
 
