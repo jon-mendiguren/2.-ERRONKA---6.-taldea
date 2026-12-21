@@ -267,7 +267,7 @@ To put information into the database we sent our database structure to an AI and
 
 Now we add restrictions to the database:
 
-```sql
+
 USE UDG_Platform;
 
 -- UNIQUE constraints
@@ -345,7 +345,7 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_stop_mark
     CHECK (stop_mark >= 0);
 ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback 
     CHECK (feedback IN ('Like', 'Dislike', 'No feedback'));
-```
+
 
 ### Explanations
 
@@ -373,7 +373,7 @@ ALTER TABLE Content_Users ADD CONSTRAINT chk_cu_feedback
 ### Exercise 1
 Extract information about the series in your database (`content_id`, episode title, episode details, series season or title, series name).
 
-```sql
+
 SELECT 
     Content.IDcontent AS edukiaren_id, 
     Content.title AS kapituloaren_tituloa, 
@@ -383,12 +383,11 @@ SELECT
 FROM Content 
 INNER JOIN Episodes ON Content.IDcontent = Episodes.IDcontent 
 INNER JOIN Serie_Season ON Episodes.IDseason = Serie_Season.IDseason;
-```
+
 
 ### Exercise 2
 Total number of views made by each user.
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -397,12 +396,11 @@ FROM Users
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Users.IDuser, Users.name
 ORDER BY ikustaldi_kopurua DESC;
-```
+
 
 ### Exercise 3
 List all the content, ordered by views from highest to lowest (only the five most viewed).
 
-```sql
 SELECT 
     Content.IDcontent,
     Content.title AS edukia,
@@ -412,12 +410,11 @@ INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
 GROUP BY Content.IDcontent, Content.title
 ORDER BY ikustaldi_kopurua DESC
 LIMIT 5;
-```
+
 
 ### Exercise 4
 List of all contents that have 0 views.
 
-```sql
 SELECT 
     Content.IDcontent,
     Content.title AS edukia,
@@ -426,12 +423,11 @@ FROM Content
 INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
 GROUP BY Content.IDcontent, Content.title
 HAVING COUNT(Content_Users.IDuser) = 0;
-```
+
 
 ### Exercise 5
 Number of views per subscription plan.
 
-```sql
 SELECT 
     Plan.IDplan,
     Plan.name AS plana,
@@ -442,12 +438,11 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Plan.IDplan, Plan.name
 ORDER BY ikustaldi_kopurua DESC;
-```
+
 
 ### Exercise 6
 List of users whose subscription is expired or inactive.
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -457,12 +452,11 @@ SELECT
 FROM Users
 INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
 WHERE DATE_ADD(Subscription.date_start, INTERVAL Subscription.duration MONTH) < CURDATE();
-```
+
 
 ### Exercise 7
 Total amount of money each user has spent on subscriptions in the last three months (without using functions such as `MONTH`).
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -472,12 +466,11 @@ FROM Users
 INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
 ORDER BY gastatutako_dirua_eurotan DESC;
-```
+
 
 ### Exercise 8
 Total amount of money each user has spent on subscriptions, only for those who have spent more than €20.
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -488,12 +481,12 @@ INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
 WHERE (Plan.price * Subscription.duration) > 20
 ORDER BY gastatutako_dirua_eurotan DESC;
-```
+
 
 ### Exercise 9
 Total amount of money each user has spent on subscriptions, only for those who spent more than €20 and whose surname starts with A or B.
 
-```sql
+
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -503,21 +496,19 @@ INNER JOIN Subscription ON Users.IDsubscription = Subscription.IDsubscription
 INNER JOIN Plan ON Subscription.IDplan = Plan.IDplan
 WHERE (Plan.price * Subscription.duration) > 20
   AND (Users.name LIKE '% A%' OR Users.name LIKE '% B%');
-```
+
 
 ### Exercise 10
 Total number of minutes watched on our platform. Reference: [MySQL TIMESTAMPDIFF](https://www.datacamp.com/es/doc/mysql/mysql-timestampdiff)
 
-```sql
 SELECT 
     ROUND(SUM(Content_Users.stop_mark) / 60, 2) AS guztira_ikusi_diren_minutuak
 FROM Content_Users;
-```
+
 
 ### Exercise 11
 Total number of minutes each user has watched in total.
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -526,12 +517,11 @@ FROM Users
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Users.IDuser, Users.name
 ORDER BY ikusitako_minutuak DESC;
-```
+
 
 ### Exercise 12
 How many minutes did the user who watched the most TV spend watching?
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -541,12 +531,11 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Users.IDuser, Users.name
 ORDER BY minutu_maximoak DESC
 LIMIT 1;
-```
+
 
 ### Exercise 13
 Minimum minutes watched by a user.
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -556,12 +545,11 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Users.IDuser, Users.name
 ORDER BY minutu_minimoak ASC
 LIMIT 1;
-```
+
 
 ### Exercise 14
 How many different pieces of content has each user watched?
 
-```sql
 SELECT 
     Users.IDuser,
     Users.name AS erabiltzailea,
@@ -570,12 +558,11 @@ FROM Users
 INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Users.IDuser, Users.name
 ORDER BY eduki_ezberdin_kopurua DESC;
-```
+
 
 ### Exercise 15
 Total views by content type (films, documentaries, episodes).
 
-```sql
 SELECT 
     COUNT(Film.IDcontent) AS film_ikustaldiak,
     COUNT(Documentary.IDcontent) AS dokumental_ikustaldiak,
@@ -585,12 +572,11 @@ INNER JOIN Content_Users ON Content.IDcontent = Content_Users.IDcontent
 LEFT JOIN Film ON Content.IDcontent = Film.IDcontent
 LEFT JOIN Documentary ON Content.IDcontent = Documentary.IDcontent
 LEFT JOIN Episodes ON Content.IDcontent = Episodes.IDcontent;
-```
+
 
 ### Exercise 16 — Extra Queries
 
 #### 1. Number of contents per genre (including genres with 0 contents)
-```sql
 SELECT 
     Genre.name AS generoa,
     COUNT(Content.IDcontent) AS eduki_kopurua
@@ -599,10 +585,9 @@ LEFT JOIN Content_Genre ON Genre.IDgenre = Content_Genre.IDgenre
 LEFT JOIN Content ON Content_Genre.IDcontent = Content.IDcontent
 GROUP BY Genre.IDgenre, Genre.name
 ORDER BY eduki_kopurua DESC;
-```
+
 
 #### 2. Number of views per user role (only roles with at least 1 view)
-```sql
 SELECT 
     Role.name AS rola,
     COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
@@ -612,10 +597,9 @@ INNER JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Role.IDrole, Role.name
 HAVING COUNT(Content_Users.IDcontent) >= 1
 ORDER BY ikustaldi_kopurua DESC;
-```
+
 
 #### 3. Number of users per subscription plan (only plans with at least 2 users)
-```sql
 SELECT 
     Plan.name AS plana,
     COUNT(Users.IDuser) AS erabiltzaile_kopurua
@@ -625,10 +609,9 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
 GROUP BY Plan.IDplan, Plan.name
 HAVING COUNT(Users.IDuser) >= 2
 ORDER BY erabiltzaile_kopurua DESC;
-```
+
 
 #### 4. List of documentaries starting with 'A' or 'T' that received a 'Like'
-```sql
 SELECT 
     Content.title AS dokumentala,
     Users.name AS erabiltzailea,
@@ -640,10 +623,9 @@ INNER JOIN Users ON Content_Users.IDuser = Users.IDuser
 WHERE (Content.title LIKE 'A%' OR Content.title LIKE 'T%')
   AND Content_Users.feedback = 'Like'
 ORDER BY Content.title ASC;
-```
+
 
 #### 5. Total number of views per payment method (including 0 views)
-```sql
 SELECT 
     Subscription.paying_method AS ordainketa_metodoa,
     COUNT(Content_Users.IDcontent) AS ikustaldi_kopurua
@@ -652,7 +634,7 @@ INNER JOIN Users ON Subscription.IDsubscription = Users.IDsubscription
 LEFT JOIN Content_Users ON Users.IDuser = Content_Users.IDuser
 GROUP BY Subscription.paying_method
 ORDER BY ikustaldi_kopurua DESC;
-```
+
 
 ---
 
@@ -663,19 +645,17 @@ To allow queries to the `udg_platform` database from another computer on the sam
 1. **Find local IP address:** Run `ipconfig` on the host machine. Our IP address is `192.168.53.24`.
 2. **Create a remote MySQL user** in phpMyAdmin:
 
-```sql
 CREATE USER 'Markel_Zatika'@'%' IDENTIFIED BY '1234';
 GRANT ALL PRIVILEGES ON udg_platform.* TO 'Markel_Zatika'@'%';
 FLUSH PRIVILEGES;
-```
+
 
 3. **Allow external connections in XAMPP:** Stop MySQL, click **Config**, find `bind-address` and change it to `0.0.0.0`.
 4. **Open port 3306 in Windows Defender Firewall:** Go to *Advanced Settings* → *Inbound Rules* → *New Rule* → **Port** → **TCP** → Specific local ports: `3306` → **Allow the connection** → Name it `MySQL 3306`.
 5. **Connect from another computer** on the same network using the XAMPP MySQL shell:
 
-```bash
 mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
-```
+
 
 ---
 
@@ -684,26 +664,24 @@ mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
 ### Transaction 1 — Ane Etxebarria
 Registers the user **Ane Etxebarria** (`ane.etxebarria@udg.eus`, born `2000-05-15`) with role `1` and assigns her a new subscription to the `Familiar_Premium` plan (`IDplan = 4`).
 
-```sql
 START TRANSACTION;
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)
 VALUES (4, '2026-12-18', 1, 'Credit Card', 'Automatic');
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)
 VALUES ('Ane Etxebarria', 'ane.etxebarria@udg.eus', '1234', '2000-05-15', '2026-12-18', 1, LAST_INSERT_ID());
 COMMIT;
-```
+
 
 ### Transaction 2 — Mikel Agirre
 Registers the user **Mikel Agirre** (`mikel.agirre@udg.eus`, born `1998-09-22`) with role `1` and assigns him a new subscription to the `Individual_Premium` plan (`IDplan = 2`).
 
-```sql
 START TRANSACTION;
 INSERT INTO Subscription (IDplan, date_start, duration, paying_method, renew_type)
 VALUES (2, '2026-12-18', 12, 'Credit Card', 'Manual');
 INSERT INTO Users (name, email, password, date_of_birth, date_of_creation, IDrole, IDsubscription)
 VALUES ('Mikel Agirre', 'mikel.agirre@udg.eus', '5678', '1998-09-22', '2026-12-18', 1, LAST_INSERT_ID());
 COMMIT;
-```
+
 
 ---
 
@@ -711,10 +689,9 @@ COMMIT;
 
 To test deleting from a parent table related to a child table (`Users`), we try to delete subscription `15`:
 
-```sql
 DELETE FROM Subscription
 WHERE IDsubscription = 15;
-```
+
 
 The database blocks deleting subscription `15` from the parent table (`Subscription`) because at least one user in the child table (`Users`) is currently using it via the foreign key `fk_user_sub`. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when `ON DELETE CASCADE` is not set), protecting related data to prevent orphan users.
 ````[cite: 1]
