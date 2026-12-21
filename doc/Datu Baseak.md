@@ -668,7 +668,7 @@ FLUSH PRIVILEGES;<br>
 7. **Connect from another computer** on the same network using the XAMPP MySQL shell:
 
 mysql -u Markel_Zatika -p -h 192.168.53.24 -P 3306
-
+![Firewall](../imgdoc/DB/result.png)
 
 ---
 
@@ -704,7 +704,9 @@ To test deleting from a parent table related to a child table (`Users`), we try 
 
 DELETE FROM Subscription<br>
 WHERE IDsubscription = 15;<br>
+![On delete](../imgdoc/DB/on_delete_1.png)
 
 
 The database blocks deleting subscription `15` from the parent table (`Subscription`) because at least one user in the child table (`Users`) is currently using it via the foreign key `fk_user_sub`. This demonstrates that referential integrity is working with **RESTRICT** behavior (the default when `ON DELETE CASCADE` is not set), protecting related data to prevent orphan users.
+![on delete](../imgdoc/DB/on_delete_2.png)
 ````[cite: 1]
