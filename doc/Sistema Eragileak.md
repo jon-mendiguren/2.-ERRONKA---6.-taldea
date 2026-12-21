@@ -321,6 +321,8 @@ NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei 
 
 ![Imagen image_063.png](../imgdoc/sistemak/image_062.png)
 
+# Bezeroak Sortzen
+
 Orain bezero bakoitzari makina birtual bat sortuko diogu domeinura sartzeko eta karpeten baimenak ondo dauden berrikusteko. Windows 11 pro instalatu diegu.
 
 Hauxe izan da 3 makineri aplikatu izan zaien konfigurazioa, bakoitzari dagokion izena emanez:
