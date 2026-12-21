@@ -6,7 +6,9 @@ title: Sistemak
 
 Proiektu honen helburu nagusia enpresaren beharrei erantzuten dien azpiegitura teknologiko fidagarria diseinatzea eta zabaltzea izan da. Horretarako, birtualizazio-ingurune desberdinak landu dira, bai ISARD plataforman bai VirtualBox erabiliz, zerbitzarien oinarrizko arkitektura eraikitzeko. Fase honetan arreta berezia jarri da hasierako konfigurazioan eta sistemen prestaketan; izan ere, oinarri horren sendotasunaren araberakoa da ondoren ezarri diren zerbitzu guztien funtzionamendu zuzena.
 
-# Windows Server Hasierako Konfigurazioa
+# Zerbitzari birtualizatua eta RAID 5 sistema
+
+## Windows Server Hasierako Konfigurazioa
 
 Lehenik eta behin, zerbitzariaren oinarrizko sistema hedatzeko urratsak eman dira VirtualBox birtualizazio-ingurunean. Zeregin horretarako, Windows Server 2022 edizioa hautatu da sistema eragile gisa, egonkortasuna eta segurtasun-ezaugarri aurreratuak eskaintzen dituelako. Makina birtuala sortu eta behar bezala identifikatzeko, Windows Server - 2. Erronka izena esleitu zaio, geroko kudeaketa lanetan erraz bereizteko.
 
@@ -54,22 +56,22 @@ Zerbitzaria sare lokalera modu zuzenean konektatzeko eta gainerako gailuekin kom
 
 Behin sistema barruan, zerbitzariaren sare-txartelari **IP helbide estatikoa** esleitu zaio **TCP/IPv4** protokoloaren propietateetan, geroko domeinu-, DNS- eta kudeaketa-zerbitzuek modu egonkorrean funtziona dezaten. Ezarritako parametroak honako hauek dira:
 
-* **IP helbidea:** `192.168.53.10`
-* **Azpisare-maskara:** `255.255.255.128`
-* **Atebide lehenetsia:** `192.168.53.126`
-* **DNS zerbitzari hobetsia:** `8.8.8.8`
+- **IP helbidea:** `192.168.53.10`
+- **Azpisare-maskara:** `255.255.255.128`
+- **Atebide lehenetsia:** `192.168.53.126`
+- **DNS zerbitzari hobetsia:** `8.8.8.8`
 
 ![Imagen image_012.png](../imgdoc/sistemak/image_011.png)
 
-# RAID 5 
+## RAID 5
 ### Zergatik aukeratu da RAID 5?
 
 Enpresaren biltegiratze-beharrak aztertu ondoren, **RAID 5** arkitektura aukeratu da **erredundantzia, edukiera eta errendimenduaren arteko orekarik onena** eskaintzen duelako:
 
-* **Akatsen aurkako tolerantzia (Segurtasuna):** Paritate-informazioa disko guztien artean banatzen denez, hiru diskoetatik batek huts egiten badu ere, datuak ez dira galtzen eta zerbitzariak lanean jarrai dezake arazoarik gabe.
-* **Edukieraren aprobetxamendu ona:** RAID 1 bezalako sistemek edukieraren % 50 galtzen dute ispilu-kopiak egiteko. RAID 5-ean, aldiz, disko bakar baten tamaina baino ez da erabiltzen paritaterako; beraz, 20 GB-ko 3 diskorekin **40 GB erabilgarri** lortzen dira (espazio osoaren % 66 inguru).
-* **Irakurketa-abiadura hobetua:** Datuak hainbat diskotan banatuta daudenez, fitxategiak irakurtzeko prozesua azkarragoa da, zerbitzariaren erantzun-denbora hobetuz.
-* **Kostu-eraginkortasuna:** RAID 10 bezalako beste aukera seguru batzuekin alderatuta (gutxienez 4 disko behar dituztenak), RAID 5-ak babes maila handia eskaintzen du 3 disko soilekin, baliabideak optimizatuz.
+- **Akatsen aurkako tolerantzia (Segurtasuna):** Paritate-informazioa disko guztien artean banatzen denez, hiru diskoetatik batek huts egiten badu ere, datuak ez dira galtzen eta zerbitzariak lanean jarrai dezake arazoarik gabe.
+- **Edukieraren aprobetxamendu ona:** RAID 1 bezalako sistemek edukieraren % 50 galtzen dute ispilu-kopiak egiteko. RAID 5-ean, aldiz, disko bakar baten tamaina baino ez da erabiltzen paritaterako; beraz, 20 GB-ko 3 diskorekin **40 GB erabilgarri** lortzen dira (espazio osoaren % 66 inguru).
+- **Irakurketa-abiadura hobetua:** Datuak hainbat diskotan banatuta daudenez, fitxategiak irakurtzeko prozesua azkarragoa da, zerbitzariaren erantzun-denbora hobetuz.
+- **Kostu-eraginkortasuna:** RAID 10 bezalako beste aukera seguru batzuekin alderatuta (gutxienez 4 disko behar dituztenak), RAID 5-ak babes maila handia eskaintzen du 3 disko soilekin, baliabideak optimizatuz.
 
 RAID 5 bolumena sortzen hasi aurretik, **Disko-kudeatzailean** (*Administración de discos*) sartu gara eta sistema eragileak detektatutako disko berri guztiak (**Disco 1**, **Disco 2**, **Disco 3** eta **Disco 4**) hasieratu ditugu. Horretarako, **GPT (Tabla de particiones GUID)** partizio-estiloa hautatu da, sistema modernoetarako estandarra eta fidagarriena delako.
 
@@ -85,9 +87,9 @@ RAID 5 bolumeneko diskoak hautatu ondoren, sistemak sortutako bolumen berrira er
 
 Azkenik, datuak gorde ahal izateko, bolumena formateatu da. Horretarako, honako parametro hauek ezarri dira:
 
-* **Fitxategi-sistema:** `NTFS`
-* **Esleipen-unitatearen tamaina:** `Predeterminado`
-* **Bolumenaren etiketa:** `Raid 5`
+- **Fitxategi-sistema:** `NTFS`
+- **Esleipen-unitatearen tamaina:** `Predeterminado`
+- **Bolumenaren etiketa:** `Raid 5`
 
 ![Imagen image_017.png](../imgdoc/sistemak/image_016.png)
 
@@ -95,12 +97,12 @@ Prosezu guztia amaitu ondoren, horrela geratu da gure disko kudetzailea:
 
 ![Imagen image_018.png](../imgdoc/sistemak/image_017.png)
 
-## Disko Baten Hutsegitea
+### Disko Baten Hutsegitea
 
 RAID 5 bolumenaren akatsen aurkako tolerantzia eta benetako eraginkortasuna egiaztatzeko, disko baten hutsegitea simulatuko da. Proba hori egin aurretik, bi fitxategi sortu dira **`E:\Proba`** karpetan, datuak osorik mantentzen direla ziurtatzeko:
 
-* **`handia.bin`**: tamaina handiagoko fitxategi bitarra (**102.400 KB**).
-* **`proba.txt`**: **1 KB**-ko testu-fitxategia.
+- **`handia.bin`**: tamaina handiagoko fitxategi bitarra (**102.400 KB**).
+- **`proba.txt`**: **1 KB**-ko testu-fitxategia.
 
 [Imagen image_019.png](../imgdoc/sistemak/image_018.png)
 
@@ -133,19 +135,105 @@ Bukatzeko, faltan agertzen den diskoa kendu eta hasierako eskema berbera gelditz
 
 ![Imagen image_025.png](../imgdoc/sistemak/image_025.png)
 
-# Domeinua sortzen - UDG
+# Babeskopien plana, automatizazioa eta biltegiratzea
+
+Babeskopiak zerbitzarian ezartzea ezinbestekoa da enpresaren datuak seguru bermatzeko. Datu arazoak gertatzen badira hauek berrezkuratzeko. Horretarako hasieran babeskopientzako gorde genuen diskoa ezarriko dugu.
+
+![Imagen image_132.png](../imgdoc/sistemak/image_131.png)
+
+Babeskopietarako eta WSUS eguneratzeetarako gordetako **50,00 GB**-ko diskoan (**Disco 4**), **bolumen sinple berria** sortzeko morroia abiarazi da. Urrats honetan, bolumenaren tamaina zehaztu da eta eskuragarri dagoen espazio osoa esleitu zaio (**51182 MB**), diskoaren edukiera guztia aprobetxatzeko.
+
+![Imagen image_133.png](../imgdoc/sistemak/image_132.png)
+
+Bolumen sinplearen tamaina zehaztu ondoren, sistema eragiletik unitate horretara erraz sartzeko **unitate letra** esleitu zaio. Kasu honetan, **`B`** letra hautatu da.
+
+![Imagen image_134.png](../imgdoc/sistemak/image_133.png)
+
+Azkenik, datuak eta babeskopiak gorde ahal izateko, partizioa formateatu da. Horretarako, honako parametro hauek ezarri dira:
+
+- **Fitxategi-sistema:** `NTFS`
+- **Esleipen-unitatearen tamaina:** `Predeterminado`
+- **Bolumenaren etiketa:** `BABESKOPIAK`
+
+![Imagen image_135.png](../imgdoc/sistemak/image_134.png)
+
+Hona hemen gure WSUS zein babeskopietarako esleitutako diskoa:
+
+![Imagen image_136.png](../imgdoc/sistemak/image_135.png)
+
+![Imagen image_137.png](../imgdoc/sistemak/image_136.png)
+
+
+Zerbitzariko datuen eta sistemaren babeskopiak modu automatizatuan egiteko, Windows Server Backup (Copias de seguridad de Windows Server) ezaugarria instalatu da Zerbitzariaren Kudeatzailetik (Server Manager).
+
+![Imagen image_138.png](../imgdoc/sistemak/image_137.png)
+
+![Imagen image_139.png](../imgdoc/sistemak/image_138.png)
+
+
+Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizeko 02:00etan automatikoki exekutatzeko (erabiltzaileei lanean ez eragiteko). Babeskopian Sistemaren Egoera (Estado del sistema, non Active Directory eta GPOak gordetzen diren) eta RAID 5 bolumeneko departamentuetako karpeta partekatuak gehitu dira.
+
+![Imagen image_140.png](../imgdoc/sistemak/image_139.png)
+
+![Imagen image_141.png](../imgdoc/sistemak/image_140.png)
+
+![Imagen image_142.png](../imgdoc/sistemak/image_141.png)
+
+![Imagen image_143.png](../imgdoc/sistemak/image_142.png)
+
+![Imagen image_144.png](../imgdoc/sistemak/image_143.png)
+
+![Imagen image_145.png](../imgdoc/sistemak/image_144.png)
+
+
+Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain" aukera erabiliz proba-kopia bat exekutatu da eskuz. Irudian ikusten den bezala, prozesua akatsik gabe amaitu da ("Osatuta" / "Completado"), berreskuratze-puntu bat sortuz.
+
+![Imagen image_146.png](../imgdoc/sistemak/image_145.png)
+
+![Imagen image_148.png](../imgdoc/sistemak/image_147.png)
+
+Babeskopia erabilgarria dela eta datuak behar bezala leheneratu daitezkeela egiaztatzeko, proba-fitxategi bat ezabatu da RAID 5 (E:) bolumeneko karpeta partekatu batetik. Ondoren, Windows Server Backup tresnako "Berreskuratu..." (Recuperar...) aukera erabili da B: diskoko azken babeskopia-puntutik fitxategia hautatu eta jatorrizko kokapenera leheneratzeko. Irudian ikusten den bezala, prozesua akatsik gabe osatu da ("Osatuta" / "Completado") eta fitxategia berriro erabilgarri dago bere karpetan.
+
+![Imagen image_149.png](../imgdoc/sistemak/image_148.png)
+
+![Imagen image_150.png](../imgdoc/sistemak/image_149.png)
+
+Orain artxiboa berreskuratzeko prozesua hasiko dugu:
+
+![Imagen image_151.png](../imgdoc/sistemak/image_150.png)
+
+![Imagen image_152.png](../imgdoc/sistemak/image_151.png)
+
+![Imagen image_153.png](../imgdoc/sistemak/image_152.png)
+
+![Imagen image_154.png](../imgdoc/sistemak/image_153.png)
+
+![Imagen image_155.png](../imgdoc/sistemak/image_154.png)
+
+![Imagen image_156.png](../imgdoc/sistemak/image_155.png)
+
+![Imagen image_157.png](../imgdoc/sistemak/image_156.png)
+
+Hona hemen eraginkortasun egiaztapena:
+
+![Imagen image_158.png](../imgdoc/sistemak/image_157.png)
+![Imagen image_159.png](../imgdoc/sistemak/image_158.png)
+
+# Enpresaren domeinua eta bezeroen integrazioa
+
+## Domeinua sortzen - UDG
 
 ### Zergatik sortu da domeinu bat?
 
 Enpresaren sare-azpiegitura modu profesional, seguru eta eskalagarrian kudeatzeko, **Active Directory (AD DS)** oinarri duen domeinu bat ezartzea erabaki da. Sistema horrek honako abantaila nagusiak eskaintzen ditu:
 
-* **Kudeaketa zentralizatua:** Erabiltzaileak, taldeak, ordenagailuak eta baliabideak leku bakar batetik administratzen dira, makina bakoitza banan-banan konfiguratzeko beharra saihestuz.
+- **Kudeaketa zentralizatua:** Erabiltzaileak, taldeak, ordenagailuak eta baliabideak leku bakar batetik administratzen dira, makina bakoitza banan-banan konfiguratzeko beharra saihestuz.
 
-* **Segurtasun-politikak (GPO):** Talde-politiken bidez, sareko ekipo eta erabiltzaile guztiei segurtasun-arauak, murrizketak eta konfigurazio bateratuak aplika dakizkieke modu automatikoan.
+- **Segurtasun-politikak (GPO):** Talde-politiken bidez, sareko ekipo eta erabiltzaile guztiei segurtasun-arauak, murrizketak eta konfigurazio bateratuak aplika dakizkieke modu automatikoan.
 
-* **Baliabideetarako sarbide kontrolatua:** Langile bakoitzak bere sailari eta baimen-mailari dagozkion karpeta partekatuetara soilik sarbidea duela bermatzen da, informazioaren konfidentzialtasuna babestuz.
+- **Baliabideetarako sarbide kontrolatua:** Langile bakoitzak bere sailari eta baimen-mailari dagozkion karpeta partekatuetara soilik sarbidea duela bermatzen da, informazioaren konfidentzialtasuna babestuz.
 
-* **Eskalagarritasuna eta antolaketa:** Enpresa hazten doan heinean, langile edo gailu berriak gehitzea oso azkarra eta erraza da, Antolakuntza Unitateen (OU) bidez egitura argi mantenduz.
+- **Eskalagarritasuna eta antolaketa:** Enpresa hazten doan heinean, langile edo gailu berriak gehitzea oso azkarra eta erraza da, Antolakuntza Unitateen (OU) bidez egitura argi mantenduz.
 
 Active Directoryren domeinu-zerbitzuen (AD DS) rola aukeratu dugu, domeinua sortzeko behar dena.
 
@@ -169,17 +257,19 @@ Domeinua instalatu ondoren, domeinu barruan sartzea ahalbidetzen da zerbitzarian
 
 ![Imagen image_032.png](../imgdoc/sistemak/image_032.png)
 
+# Erabiltzaileak, taldeak eta antolaketa (UA)
+
 ## Domeinuko Antolakuntza Unitateak
 
 Ondoren domeinuko antolakuntza unitateen egitura garatu dugu.
 
 Domeinuko baliabideak modu argi, antolatu eta eskalagarrian kudeatzeko, **Antolakuntza Unitateen (OU)** egitura hierarkikoa diseinatu da `UDG` barruan. Era horretan, erabiltzaileak, ekipoak eta taldeak bereizita geratzen dira, gerora baimenak eta talde-politikak (GPO) zehaztasunez aplikatu ahal izateko:
 
-* **`Erabiltzaileak`**: Langile guztien kontuak biltzen dituen unitatea. Enpresaren egiturari jarraituz, hiru azpiunitate edo sailetan banatu da (**`IT`**, **`Marketing`** eta **`Zuzendaritza`**), eta sail bakoitzean dagokion langilea sartu da.
+- **`Erabiltzaileak`**: Langile guztien kontuak biltzen dituen unitatea. Enpresaren egiturari jarraituz, hiru azpiunitate edo sailetan banatu da (**`IT`**, **`Marketing`** eta **`Zuzendaritza`**), eta sail bakoitzean dagokion langilea sartu da.
 
-* **`Ordenagailuak`**: Domeinura lotutako ekipo eta lanpostu guztiak erabiltzaileetatik bereizita antolatzeko unitatea.
+- **`Ordenagailuak`**: Domeinura lotutako ekipo eta lanpostu guztiak erabiltzaileetatik bereizita antolatzeko unitatea.
 
-* **`Taldeak`**: Baimenen kudeaketa zentralizatzeko sortutako unitatea. Bi azpiunitatetan egituratu da: **`Globalak`** (erabiltzaileak biltzeko talde globalak) eta **`Domeinu Lokala`** (baliabideetarako sarbide baimenak esleitzeko talde lokalak).
+- **`Taldeak`**: Baimenen kudeaketa zentralizatzeko sortutako unitatea. Bi azpiunitatetan egituratu da: **`Globalak`** (erabiltzaileak biltzeko talde globalak) eta **`Domeinu Lokala`** (baliabideetarako sarbide baimenak esleitzeko talde lokalak).
 
 ![Imagen image_033.png](../imgdoc/sistemak/image_033.png)
 
@@ -197,10 +287,10 @@ Marketin barnean `Jon Mendiguren` erabiltzailea sortu da.
 
 Antolakuntza Unitateen egitura prestatu ondoren, `UDG\Taldeak\Globalak` unitatearen barruan segurtasun-talde globalak (**TG**) sortu dira. Talde horien helburua enpresako erabiltzaileak sailen arabera multzokatzea da, geroko baimen-kudeaketa errazteko:
 
-* **`TG_Zuzendaritza`**: Zuzendaritza saileko kideak biltzeko.
-* **`TG_Marketing`**: Marketin saileko kideak biltzeko.
-* **`TG_IT`**: Informatika (IT) saileko kideak biltzeko.
-* **`TG_Langileak_UDG`**: Enpresako langile guztiak batera biltzeko talde orokorra.
+- **`TG_Zuzendaritza`**: Zuzendaritza saileko kideak biltzeko.
+- **`TG_Marketing`**: Marketin saileko kideak biltzeko.
+- **`TG_IT`**: Informatika (IT) saileko kideak biltzeko.
+- **`TG_Langileak_UDG`**: Enpresako langile guztiak batera biltzeko talde orokorra.
 
 ![Imagen image_038.png](../imgdoc/sistemak/image_037.png)
 
@@ -208,43 +298,43 @@ Taldeak sortu ostean, dagokien langilea esleitu zaio bakoitzari. `TG_Zuzendaritz
 
 ![Imagen image_039.png](../imgdoc/sistemak/image_038.png)
 
-* **`TG_Marketing`**: **Jon Mendiguren** (`udg.local/UDG/Erabiltzaileak/Marketing`) esleitu da.
+- **`TG_Marketing`**: **Jon Mendiguren** (`udg.local/UDG/Erabiltzaileak/Marketing`) esleitu da.
 
 ![Imagen image_040.png](../imgdoc/sistemak/image_039.png)
 
-* **`TG_IT`**: **Samir El Ouafi** (`udg.local/UDG/Erabiltzaileak/IT`) esleitu da.
+- **`TG_IT`**: **Samir El Ouafi** (`udg.local/UDG/Erabiltzaileak/IT`) esleitu da.
 
 ![Imagen image_041.png](../imgdoc/sistemak/image_040.png)
 
-* **Azkenik, `TG_Langileak_UDG`**: Langile guztiak esleitu dira.
+- **Azkenik, `TG_Langileak_UDG`**: Langile guztiak esleitu dira.
 
 ![Imagen image_042.png](../imgdoc/sistemak/image_041.png)
 
 Bestalde, `UDG\Taldeak\Domeinu Lokala` unitatearen barruan **Domeinu Lokaleko segurtasun-taldeak (DL)** sortu dira. Talde horien zeregina enpresako karpeta partekatuen gaineko sarbide-baimenak kontrolatzea da, **RW** (*Read/Write*, irakurtzeko eta idazteko) eta **RO** (*Read Only*, irakurtzeko soilik) mailen arabera bereizita:
 
-* **`DL_Karpeta_Zuzendaritza_RW`**: Zuzendaritzako karpetan irakurtzeko eta idazteko baimenak.
-* **`DL_Karpeta_Marketing_RW`**: Marketin saileko karpetan irakurtzeko eta idazteko baimenak.
-* **`DL_Karpeta_Marketing_RO`**: Marketin saileko karpetan irakurtzeko soilik baimenak.
-* **`DL_Karpeta_IT_RW`**: IT saileko karpetan irakurtzeko eta idazteko baimenak.
-* **`DL_Karpeta_Publikoa_RW`**: Karpeta publikoan irakurtzeko eta idazteko baimenak.
+- **`DL_Karpeta_Zuzendaritza_RW`**: Zuzendaritzako karpetan irakurtzeko eta idazteko baimenak.
+- **`DL_Karpeta_Marketing_RW`**: Marketin saileko karpetan irakurtzeko eta idazteko baimenak.
+- **`DL_Karpeta_Marketing_RO`**: Marketin saileko karpetan irakurtzeko soilik baimenak.
+- **`DL_Karpeta_IT_RW`**: IT saileko karpetan irakurtzeko eta idazteko baimenak.
+- **`DL_Karpeta_Publikoa_RW`**: Karpeta publikoan irakurtzeko eta idazteko baimenak.
 
 ![Imagen image_043.png](../imgdoc/sistemak/image_042.png)
 
 Domeinu Lokaleko (DL) taldeak sortu ondoren, dagozkien Talde Globalak (TG) esleitu zaizkie kide gisa, AGDLP eredua jarraituz:
 
-* **`DL_Karpeta_Zuzendaritza_RW`**: `TG_Zuzendaritza` talde globala gehitu da, Zuzendaritzako kideek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
+- **`DL_Karpeta_Zuzendaritza_RW`**: `TG_Zuzendaritza` talde globala gehitu da, Zuzendaritzako kideek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
 
 ![Imagen image_044.png](../imgdoc/sistemak/image_043.png)
 
-* **`DL_Karpeta_Marketing_RW`**: `TG_Marketing` talde globala gehitu da, Marketin saileko langileek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
+- **`DL_Karpeta_Marketing_RW`**: `TG_Marketing` talde globala gehitu da, Marketin saileko langileek beren karpetan irakurtzeko eta idazteko baimena izan dezaten.
 
 ![Imagen image_045.png](../imgdoc/sistemak/image_044.png)
 
-* **`DL_Karpeta_Marketing_RO`**: `TG_Zuzendaritza` taldea gehitu da, Zuzendaritzak Marketin saileko dokumentuak ikusi ahal izateko, baina aldaketarik egin gabe (irakurtzeko soilik).
+- **`DL_Karpeta_Marketing_RO`**: `TG_Zuzendaritza` taldea gehitu da, Zuzendaritzak Marketin saileko dokumentuak ikusi ahal izateko, baina aldaketarik egin gabe (irakurtzeko soilik).
 
 ![Imagen image_046.png](../imgdoc/sistemak/image_045.png)
 
-* **`DL_Karpeta_IT_RW`**: `TG_IT` taldea gehitu da, IT saileko langileek beren karpetan irakurtzeko eta idazteko baimen osoa izan dezaten.
+- **`DL_Karpeta_IT_RW`**: `TG_IT` taldea gehitu da, IT saileko langileek beren karpetan irakurtzeko eta idazteko baimen osoa izan dezaten.
 
 ![Imagen image_047.png](../imgdoc/sistemak/image_046.png)
 
@@ -252,7 +342,41 @@ Azkenik, **`DL_Karpeta_Publikoa_RW`** taldean `TG_Langileak_UDG` gehitu da, enpr
 
 ![Imagen image_048.png](../imgdoc/sistemak/image_047.png)
 
-# Karpetak eta Baimenak 
+# Zerbitzariaren urrutiko kudeaketa
+
+## RDP - URRUNEKO KUDEAKETA
+
+Zerbitzariko rolak eta zerbitzuak urrunetik kudeatzeko aukera gaitzeko, RDP erabili dugu. Gainera, urruneko mahaigaina aktibatu dugu NLArekin (Network Level Authentication): saioa hasi aurretik erabiltzailea eta pasahitza eskatzen ditu, sarbidea seguroagoa bilakatuz.
+
+
+![Imagen image_185.png](../imgdoc/sistemak/image_184.png)
+![Imagen image_186.png](../imgdoc/sistemak/image_185.png)
+
+
+Lehenengo bezerotik urruneko mahaigaina erabiliz UDG6 zerbitzarira konektatu gara domeinuko administratzailearekin.
+
+
+![Imagen image_187.png](../imgdoc/sistemak/image_186.png)
+
+![Imagen image_188.png](../imgdoc/sistemak/image_187.png)
+
+![Imagen image_189.png](../imgdoc/sistemak/image_188.png)
+
+Gainera, urruneko kontrola erabiliz, erabiltzaile berri bat sortu dugu, beraz, zerbitzaria urrunetik kudeatu daiteke.
+
+![Imagen image_191.png](../imgdoc/sistemak/image_190.png)
+![Imagen image_192.png](../imgdoc/sistemak/image_191.png)
+
+
+Beste erabiltzaile batekin sartzen saiatu gara, baina baimenik ez duenez errorea eman digu. Domeinuko administratzaileek soilik kudea dezakete zerbitzaria urrunetik.
+
+![Imagen image_192.png](../imgdoc/sistemak/image_192.png)
+
+Urruneko kudeaketa (RDP): Zerbitzarian urruneko mahaigaina aktibatu dugu NLArekin. Bezero makina birtual batetik administratzailearekin konektatuta, zerbitzaria kudeatu daiteke zerbitzarian aurrean egon gabe. Segurua da: NLAak saioa hasi aurretik autentifikazioa eskatzen du eta erabiltzaile arruntek ez dute konektatzeko baimenik.
+
+# Karpeta zentralizatuak eta baimenak
+
+## Karpetak eta Baimenak
 
 RAID 5 unitatean UDG  karpeta nagusia eta sail bakoitzeko azpikarpetak (Zuzendaritza, Marketing, IT, Publikoa) sortu dira. Sareko sarbidea gaitzeko SMB baimenak zabaldu dira (Usuarios autentificados -> Kontrol osoa), eta benetako murrizketak NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei soilik dagozkien baimenak emanez.
 
@@ -321,7 +445,7 @@ NTFS baimenen (Segurtasuna) bidez ezarri dira herentzia hautsiz eta DL_ taldeei 
 
 ![Imagen image_063.png](../imgdoc/sistemak/image_062.png)
 
-# Bezeroak Sortzen
+## Bezeroak Sortzen
 
 Orain bezero bakoitzari makina birtual bat sortuko diogu domeinura sartzeko eta karpeten baimenak ondo dauden berrikusteko. Windows 11 pro instalatu diegu.
 
@@ -440,6 +564,8 @@ Hiru bezeroak domeinuan sartuta eta beraien baimenak komprobatuta ditugu. Orain,
 
 ![Imagen image_092.png](../imgdoc/sistemak/image_091.png)
 
+# Karpetak idazmahaian automatikoki eta direktibak (GPO)
+
 ## Talde Politikak (GPO):
 
 Domeinuko erabiltzaileen eta ekipoen kudeaketa zentralizatzeko eta segurtasuna indartzeko, hiru Talde Politika (GPO) sortu eta lotu dira UDG.local domeinuko Antolakuntza-Unitateetan (UA). Horrela, baimen-murrizketak eta sareko baliabideen konfigurazioa modu automatikoan aplikatzen zaizkie dagokien saileko erabiltzaileei, banan-banan konfiguratu beharrik gabe.
@@ -520,8 +646,9 @@ Bukatzen joateko bezero bakoitzari aplikatzen zaizkion GPOak (gpresult /r):
 ![Imagen image_110.png](../imgdoc/sistemak/image_109.png)
 ![Imagen image_111.png](../imgdoc/sistemak/image_110.png)
 
+# Baliabideen monitorizazioa eta alertak
 
-# Zerbitzaria Monitorizatzeko Alertak
+## Zerbitzaria Monitorizatzeko Alertak
 
 Zerbitzariaren errendimendua kontrolatzeko, perfmon tresna konfiguratu da baliabide nagusiak (CPU, RAM, RAID 5 diskoa eta sarea) denbora errealean monitorizatzeko.
 
@@ -590,92 +717,9 @@ Orain hasierako baliora ezarriko dugu monitorizazioa eta hurrengo pausora juango
 
 ![Imagen image_130.png](../imgdoc/sistemak/image_129.png)
 
-# BABESKOPIAK 
+# WSUS zerbitzua (eguneratze zentralizatuak)
 
-Babeskopiak zerbitzarian ezartzea ezinbestekoa da enpresaren datuak seguru bermatzeko. Datu arazoak gertatzen badira hauek berrezkuratzeko. Horretarako hasieran babeskopientzako gorde genuen diskoa ezarriko dugu.
-
-![Imagen image_132.png](../imgdoc/sistemak/image_131.png)
-
-Babeskopietarako eta WSUS eguneratzeetarako gordetako **50,00 GB**-ko diskoan (**Disco 4**), **bolumen sinple berria** sortzeko morroia abiarazi da. Urrats honetan, bolumenaren tamaina zehaztu da eta eskuragarri dagoen espazio osoa esleitu zaio (**51182 MB**), diskoaren edukiera guztia aprobetxatzeko.
-
-![Imagen image_133.png](../imgdoc/sistemak/image_132.png)
-
-Bolumen sinplearen tamaina zehaztu ondoren, sistema eragiletik unitate horretara erraz sartzeko **unitate letra** esleitu zaio. Kasu honetan, **`B`** letra hautatu da.
-
-![Imagen image_134.png](../imgdoc/sistemak/image_133.png)
-
-Azkenik, datuak eta babeskopiak gorde ahal izateko, partizioa formateatu da. Horretarako, honako parametro hauek ezarri dira:
-
-* **Fitxategi-sistema:** `NTFS`
-* **Esleipen-unitatearen tamaina:** `Predeterminado`
-* **Bolumenaren etiketa:** `BABESKOPIAK`
-
-![Imagen image_135.png](../imgdoc/sistemak/image_134.png)
-
-Hona hemen gure WSUS zein babeskopietarako esleitutako diskoa:
-
-![Imagen image_136.png](../imgdoc/sistemak/image_135.png)
-
-![Imagen image_137.png](../imgdoc/sistemak/image_136.png)
-
-
-Zerbitzariko datuen eta sistemaren babeskopiak modu automatizatuan egiteko, Windows Server Backup (Copias de seguridad de Windows Server) ezaugarria instalatu da Zerbitzariaren Kudeatzailetik (Server Manager).
-
-![Imagen image_138.png](../imgdoc/sistemak/image_137.png)
-
-![Imagen image_139.png](../imgdoc/sistemak/image_138.png)
-
-
-Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizeko 02:00etan automatikoki exekutatzeko (erabiltzaileei lanean ez eragiteko). Babeskopian Sistemaren Egoera (Estado del sistema, non Active Directory eta GPOak gordetzen diren) eta RAID 5 bolumeneko departamentuetako karpeta partekatuak gehitu dira.
-
-![Imagen image_140.png](../imgdoc/sistemak/image_139.png)
-
-![Imagen image_141.png](../imgdoc/sistemak/image_140.png)
-
-![Imagen image_142.png](../imgdoc/sistemak/image_141.png)
-
-![Imagen image_143.png](../imgdoc/sistemak/image_142.png)
-
-![Imagen image_144.png](../imgdoc/sistemak/image_143.png)
-
-![Imagen image_145.png](../imgdoc/sistemak/image_144.png)
-
-
-Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain" aukera erabiliz proba-kopia bat exekutatu da eskuz. Irudian ikusten den bezala, prozesua akatsik gabe amaitu da ("Osatuta" / "Completado"), berreskuratze-puntu bat sortuz.
-
-![Imagen image_146.png](../imgdoc/sistemak/image_145.png)
-
-![Imagen image_148.png](../imgdoc/sistemak/image_147.png)
-
-Babeskopia erabilgarria dela eta datuak behar bezala leheneratu daitezkeela egiaztatzeko, proba-fitxategi bat ezabatu da RAID 5 (E:) bolumeneko karpeta partekatu batetik. Ondoren, Windows Server Backup tresnako "Berreskuratu..." (Recuperar...) aukera erabili da B: diskoko azken babeskopia-puntutik fitxategia hautatu eta jatorrizko kokapenera leheneratzeko. Irudian ikusten den bezala, prozesua akatsik gabe osatu da ("Osatuta" / "Completado") eta fitxategia berriro erabilgarri dago bere karpetan.
-
-![Imagen image_149.png](../imgdoc/sistemak/image_148.png)
-
-![Imagen image_150.png](../imgdoc/sistemak/image_149.png)
-
-Orain artxiboa berreskuratzeko prozesua hasiko dugu:
-
-![Imagen image_151.png](../imgdoc/sistemak/image_150.png)
-
-![Imagen image_152.png](../imgdoc/sistemak/image_151.png)
-
-![Imagen image_153.png](../imgdoc/sistemak/image_152.png)
-
-![Imagen image_154.png](../imgdoc/sistemak/image_153.png)
-
-![Imagen image_155.png](../imgdoc/sistemak/image_154.png)
-
-![Imagen image_156.png](../imgdoc/sistemak/image_155.png)
-
-![Imagen image_157.png](../imgdoc/sistemak/image_156.png)
-
-Hona hemen eraginkortasun egiaztapena:
-
-![Imagen image_158.png](../imgdoc/sistemak/image_157.png)
-![Imagen image_159.png](../imgdoc/sistemak/image_158.png)
-
-
-# WSUS -  Eguneratzeak Modu Zentralizatuan
+## WSUS -  Eguneratzeak Modu Zentralizatuan
 
 Domeinuko ekipoen eguneratzeak modu zentralizatuan kudeatzeko eta sareko banda-zabalera aurrezteko, Windows Server Update Services (WSUS) rola instalatu eta konfiguratu da zerbitzarian (UDG6).
 
@@ -695,8 +739,9 @@ Ondoren WSUS ahalbidetuko duen GPOa sortuko dugu gure ekipoen antolakuntza unita
 ![WSUS GPO](../imgdoc/sistemak/gpo1.png)
 ![WSUS GPO](../imgdoc/sistemak/gpo2.png)
 
+# WDS zerbitzua (SO instalazioa sare bidez)
 
-# WDS 
+## WDS
 
 Ekipo bezeroak sarearen bidez (PXE abiaraztea erabiliz) instalatzeko eta USB edo DVD fisikoez ez arduratzeko, WDS (Servicios de implementación de Windows) rola instalatu da Zerbitzariaren Kudeatzaileko (Server Manager) "Gehitu rolak eta ezaugarriak" morroiaren bidez. Inplementazio-zerbitzaria (Servidor de implementación) eta Garraio-zerbitzaria (Servidor de transporte) osagaiak hautatu dira.
 
@@ -754,38 +799,6 @@ Sare opzioa lehenetsi dugu.
 Makinak DHCP-a hartzen du baina ezin dugu instalazioa abiarazi makinak ez baitu artxiboa bilatzen.
 
 ![WDS ERROREA](../imgdoc/sistemak/wdserrorea.png)
-
-
-# RDP - URRUNEKO KUDEAKETA
-
-Zerbitzariko rolak eta zerbitzuak urrunetik kudeatzeko aukera gaitzeko, RDP erabili dugu. Gainera, urruneko mahaigaina aktibatu dugu NLArekin (Network Level Authentication): saioa hasi aurretik erabiltzailea eta pasahitza eskatzen ditu, sarbidea seguroagoa bilakatuz.
-
-
-![Imagen image_185.png](../imgdoc/sistemak/image_184.png)
-![Imagen image_186.png](../imgdoc/sistemak/image_185.png)
-
-
-Lehenengo bezerotik urruneko mahaigaina erabiliz UDG6 zerbitzarira konektatu gara domeinuko administratzailearekin.
-
-
-![Imagen image_187.png](../imgdoc/sistemak/image_186.png)
-
-![Imagen image_188.png](../imgdoc/sistemak/image_187.png)
-
-![Imagen image_189.png](../imgdoc/sistemak/image_188.png)
-
-Gainera, urruneko kontrola erabiliz, erabiltzaile berri bat sortu dugu, beraz, zerbitzaria urrunetik kudeatu daiteke.
-
-![Imagen image_191.png](../imgdoc/sistemak/image_190.png)
-![Imagen image_192.png](../imgdoc/sistemak/image_191.png)
-
-
-Beste erabiltzaile batekin sartzen saiatu gara, baina baimenik ez duenez errorea eman digu. Domeinuko administratzaileek soilik kudea dezakete zerbitzaria urrunetik.
-
-![Imagen image_192.png](../imgdoc/sistemak/image_192.png)
-
-Urruneko kudeaketa (RDP): Zerbitzarian urruneko mahaigaina aktibatu dugu NLArekin. Bezero makina birtual batetik administratzailearekin konektatuta, zerbitzaria kudeatu daiteke zerbitzarian aurrean egon gabe. Segurua da: NLAak saioa hasi aurretik autentifikazioa eskatzen du eta erabiltzaile arruntek ez dute konektatzeko baimenik.
-
 
 
 
