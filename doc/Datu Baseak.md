@@ -18,7 +18,8 @@ We will be using our previous database for this new project.
 This is our previous E/R diagram.
 
 ---
-![Er diagram](../imgdoc/DB/Er_diagram.png)
+![Er diagram](imgdoc/DB/Er diagram.png)
+
 
 ## 3NF Normalized Relational Model
 
