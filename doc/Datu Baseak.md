@@ -45,9 +45,9 @@ And this is our previous Access database: [Google Drive Link](https://drive.goog
 
 ## MariaDB Implementation (`CREATE TABLE`)
 
-## For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command CREATE TABLE.
+For now on, we started implementing our database into MariaDB. To achieve this we created all the tables with the command CREATE TABLE.
 
-## Here is an example of the command used to create the tables:
+Here is an example of the command used to create the tables:
 
 
 CREATE TABLE Plan ( <br>
