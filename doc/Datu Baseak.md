@@ -45,7 +45,7 @@ For now on, we started implementing our database into MariaDB. To achieve this w
 
 Here is an example of the command used to create the tables:
 
-
+*
 CREATE TABLE Plan ( 
     IDplan int AUTO_INCREMENT PRIMARY KEY, 
     name UNIQUE varchar(50), 
@@ -134,7 +134,7 @@ CREATE TABLE Content_Genre (
     IDcontent int, 
     PRIMARY KEY (IDgenre, IDcontent) 
 );
-#
+*
 
 ---
 
