@@ -264,7 +264,9 @@ To put information into the database we sent our database structure to an AI and
 > - Use simple MySQL INSERT INTO statements.
 > - Verify that all foreign key references and business rules are respected.
 
-*Note: The generated SQL script was around 2,600 lines, so it is not included in this document.*
+
+After that we asked the ai in the same conversation to generate 50 views per user but 
+The generated SQL script was around 2,600 lines, so it is not included in this document.
 
 ---
 

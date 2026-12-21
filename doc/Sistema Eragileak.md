@@ -503,33 +503,35 @@ Orain hiru bezeroetan ikusiko dugu ea ondo aplikatu izan den:
 
 Bukatzen joateko bezero bakoitzari aplikatzen zaizkion GPOak (gpresult /r):
 
-BEZERO1:
+**BEZERO1:**
 
 ![Imagen image_106.png](../imgdoc/sistemak/image_105.png)
-
-BEZERO2:
-
 ![Imagen image_107.png](../imgdoc/sistemak/image_106.png)
 
+
+**BEZERO2:**
+
 ![Imagen image_108.png](../imgdoc/sistemak/image_107.png)
-
-BEZEROA3:
-
 ![Imagen image_109.png](../imgdoc/sistemak/image_108.png)
 
+
+**BEZEROA3:**
+
 ![Imagen image_110.png](../imgdoc/sistemak/image_109.png)
+![Imagen image_111.png](../imgdoc/sistemak/image_110.png)
+
 
 # Zerbitzaria Monitorizatzeko Alertak
 
 Zerbitzariaren errendimendua kontrolatzeko, perfmon tresna konfiguratu da baliabide nagusiak (CPU, RAM, RAID 5 diskoa eta sarea) denbora errealean monitorizatzeko.
 
-Gainera, Espezio_Alerta_RAID5 muga-alerta sortu da RAID 5 bolumeneko espazio librearen ehunekoa zaintzeko.
+![Imagen image_112.png](../imgdoc/sistemak/image_111.png)
 
-![Imagen image_111.png](../imgdoc/sistemak/image_110.png)
+Gainera, Espezio_Alerta_RAID5 muga-alerta sortu da RAID 5 bolumeneko espazio librearen ehunekoa zaintzeko.
 
 Orain, alerta desberdinak sortu ditugu zerbitzaria monitorizatuta edukitzeko.
 
-![Imagen image_112.png](../imgdoc/sistemak/image_111.png)
+**CPU ALERTA:**
 
 ![Imagen image_113.png](../imgdoc/sistemak/image_112.png)
 
@@ -537,9 +539,10 @@ Orain, alerta desberdinak sortu ditugu zerbitzaria monitorizatuta edukitzeko.
 
 ![Imagen image_115.png](../imgdoc/sistemak/image_114.png)
 
-Orain RAM-a monitarizatzeko alerta bat sortuko dugu:
-
 ![Imagen image_116.png](../imgdoc/sistemak/image_115.png)
+
+
+**RAM ALERTA:**
 
 ![Imagen image_117.png](../imgdoc/sistemak/image_116.png)
 
@@ -547,19 +550,20 @@ Orain RAM-a monitarizatzeko alerta bat sortuko dugu:
 
 ![Imagen image_119.png](../imgdoc/sistemak/image_118.png)
 
-Geroago, diskoaren espazioa monitorizatzeko alerta bat sortu dugu:
-
 ![Imagen image_120.png](../imgdoc/sistemak/image_119.png)
+
+
+**DISKOAREN ESPAZIO ALERTA:**
 
 ![Imagen image_121.png](../imgdoc/sistemak/image_120.png)
 
 ![Imagen image_122.png](../imgdoc/sistemak/image_121.png)
 
-2![Imagen image_123.png](../imgdoc/sistemak/image_122.png)
-
-Bukatzen joateko sarea ere bai monitorizatzeko alerta bat jarriko dugu:
+![Imagen image_123.png](../imgdoc/sistemak/image_122.png)
 
 ![Imagen image_124.png](../imgdoc/sistemak/image_123.png)
+
+**SARE ALERTA:**
 
 ![Imagen image_125.png](../imgdoc/sistemak/image_124.png)
 
@@ -567,43 +571,62 @@ Bukatzen joateko sarea ere bai monitorizatzeko alerta bat jarriko dugu:
 
 ![Imagen image_127.png](../imgdoc/sistemak/image_126.png)
 
-Azkenik alerta guztiak aktibatu ditugu hauek zerbitzarian ezartzeko.
-
 ![Imagen image_128.png](../imgdoc/sistemak/image_127.png)
 
-Orain alerta saltatzeko proba bat egingo dugu, horretarako, diskoaren espazioa monitorizatzen duen alerta editatuko dugu honek salto egiteko
 
-.
+Azkenik alerta guztiak aktibatu ditugu hauek zerbitzarian ezartzeko.
 
 ![Imagen image_129.png](../imgdoc/sistemak/image_128.png)
 
+Orain alerta saltatzeko proba bat egingo dugu, horretarako, diskoaren espazioa monitorizatzen duen alerta editatuko dugu honek salto egiteko
+
 ![Imagen image_130.png](../imgdoc/sistemak/image_129.png)
 
-Orain hasierako baliora ezarriko dugu monitorizazioa eta hurrengo pausora juango gara.
-
-Babeskopiak zerbitzarian ezartzea ezinbestekoa da enpresaren datuak seguru bermatzeko. Datu arazoak gertatzen badira hauek berrezkuratzeko. Horretarako hasieran babeskopientzako gorde genuen diskoa ezarriko dugu.
+Hona hemen zerbitzarian salto egin duen alertak:
 
 ![Imagen image_131.png](../imgdoc/sistemak/image_130.png)
 
+Orain hasierako baliora ezarriko dugu monitorizazioa eta hurrengo pausora juango gara.
+
+![Imagen image_130.png](../imgdoc/sistemak/image_129.png)
+
+# BABESKOPIAK 
+
+Babeskopiak zerbitzarian ezartzea ezinbestekoa da enpresaren datuak seguru bermatzeko. Datu arazoak gertatzen badira hauek berrezkuratzeko. Horretarako hasieran babeskopientzako gorde genuen diskoa ezarriko dugu.
+
 ![Imagen image_132.png](../imgdoc/sistemak/image_131.png)
+
+Babeskopietarako eta WSUS eguneratzeetarako gordetako **50,00 GB**-ko diskoan (**Disco 4**), **bolumen sinple berria** sortzeko morroia abiarazi da. Urrats honetan, bolumenaren tamaina zehaztu da eta eskuragarri dagoen espazio osoa esleitu zaio (**51182 MB**), diskoaren edukiera guztia aprobetxatzeko.
 
 ![Imagen image_133.png](../imgdoc/sistemak/image_132.png)
 
+Bolumen sinplearen tamaina zehaztu ondoren, sistema eragiletik unitate horretara erraz sartzeko **unitate letra** esleitu zaio. Kasu honetan, **`B`** letra hautatu da.
+
 ![Imagen image_134.png](../imgdoc/sistemak/image_133.png)
+
+Azkenik, datuak eta babeskopiak gorde ahal izateko, partizioa formateatu da. Horretarako, honako parametro hauek ezarri dira:
+
+* **Fitxategi-sistema:** `NTFS`
+* **Esleipen-unitatearen tamaina:** `Predeterminado`
+* **Bolumenaren etiketa:** `BABESKOPIAK`
 
 ![Imagen image_135.png](../imgdoc/sistemak/image_134.png)
 
-![Imagen image_136.png](../imgdoc/sistemak/image_135.png)
+Hona hemen gure WSUS zein babeskopietarako esleitutako diskoa:
 
-Zerbitzariko datuen eta sistemaren babeskopiak modu automatizatuan egiteko, Windows Server Backup (Copias de seguridad de Windows Server) ezaugarria instalatu da Zerbitzariaren Kudeatzailetik (Server Manager).
+![Imagen image_136.png](../imgdoc/sistemak/image_135.png)
 
 ![Imagen image_137.png](../imgdoc/sistemak/image_136.png)
 
+
+Zerbitzariko datuen eta sistemaren babeskopiak modu automatizatuan egiteko, Windows Server Backup (Copias de seguridad de Windows Server) ezaugarria instalatu da Zerbitzariaren Kudeatzailetik (Server Manager).
+
 ![Imagen image_138.png](../imgdoc/sistemak/image_137.png)
 
-Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizeko 02:00etan automatikoki exekutatzeko (erabiltzaileei lanean ez eragiteko). Babeskopian Sistemaren Egoera (Estado del sistema, non Active Directory eta GPOak gordetzen diren) eta RAID 5 bolumeneko departamentuetako karpeta partekatuak gehitu dira.
-
 ![Imagen image_139.png](../imgdoc/sistemak/image_138.png)
+
+
+Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizeko 02:00etan automatikoki exekutatzeko (erabiltzaileei lanean ez eragiteko). Babeskopian Sistemaren Egoera (Estado del sistema, non Active Directory eta GPOak gordetzen diren) eta RAID 5 bolumeneko departamentuetako karpeta partekatuak gehitu dira.
 
 ![Imagen image_140.png](../imgdoc/sistemak/image_139.png)
 
@@ -615,21 +638,22 @@ Tresna ireki ondoren, babeskopia pertsonalizatu bat programatu da egunero goizek
 
 ![Imagen image_144.png](../imgdoc/sistemak/image_143.png)
 
-Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain" aukera erabiliz proba-kopia bat exekutatu da eskuz. Irudian ikusten den bezala, prozesua akatsik gabe amaitu da ("Osatuta" / "Completado"), berreskuratze-puntu bat sortuz.
-
 ![Imagen image_145.png](../imgdoc/sistemak/image_144.png)
+
+
+Programazioa behar bezala funtzionatzen duela frogatzeko, "Egin babeskopia orain" aukera erabiliz proba-kopia bat exekutatu da eskuz. Irudian ikusten den bezala, prozesua akatsik gabe amaitu da ("Osatuta" / "Completado"), berreskuratze-puntu bat sortuz.
 
 ![Imagen image_146.png](../imgdoc/sistemak/image_145.png)
 
-![Imagen image_147.png](../imgdoc/sistemak/image_146.png)
+![Imagen image_148.png](../imgdoc/sistemak/image_147.png)
 
 Babeskopia erabilgarria dela eta datuak behar bezala leheneratu daitezkeela egiaztatzeko, proba-fitxategi bat ezabatu da RAID 5 (E:) bolumeneko karpeta partekatu batetik. Ondoren, Windows Server Backup tresnako "Berreskuratu..." (Recuperar...) aukera erabili da B: diskoko azken babeskopia-puntutik fitxategia hautatu eta jatorrizko kokapenera leheneratzeko. Irudian ikusten den bezala, prozesua akatsik gabe osatu da ("Osatuta" / "Completado") eta fitxategia berriro erabilgarri dago bere karpetan.
-
-![Imagen image_148.png](../imgdoc/sistemak/image_147.png)
 
 ![Imagen image_149.png](../imgdoc/sistemak/image_148.png)
 
 ![Imagen image_150.png](../imgdoc/sistemak/image_149.png)
+
+Orain artxiboa berreskuratzeko prozesua hasiko dugu:
 
 ![Imagen image_151.png](../imgdoc/sistemak/image_150.png)
 
@@ -645,23 +669,36 @@ Babeskopia erabilgarria dela eta datuak behar bezala leheneratu daitezkeela egia
 
 ![Imagen image_157.png](../imgdoc/sistemak/image_156.png)
 
+Hona hemen eraginkortasun egiaztapena:
+
 ![Imagen image_158.png](../imgdoc/sistemak/image_157.png)
+![Imagen image_159.png](../imgdoc/sistemak/image_158.png)
+
+
+# WSUS -  Eguneratzeak Modu Zentralizatuan
 
 Domeinuko ekipoen eguneratzeak modu zentralizatuan kudeatzeko eta sareko banda-zabalera aurrezteko, Windows Server Update Services (WSUS) rola instalatu eta konfiguratu da zerbitzarian (UDG6).
 
-![Imagen image_159.png](../imgdoc/sistemak/image_158.png)
+![WSUS imstalatzen](../imgdoc/sistemak/wsus.png)
 
-![Imagen image_160.png](../imgdoc/sistemak/image_159.png)
+![Imagen image_160.png](../imgdoc/sistemak/image_160.png)
 
-![Imagen image_161.png](../imgdoc/sistemak/image_160.png)
+![Imagen image_161.png](../imgdoc/sistemak/image_161.png)
 
-![Imagen image_162.png](../imgdoc/sistemak/image_161.png)
+![Imagen image_162.png](../imgdoc/sistemak/image_162.png)
 
-![Imagen image_163.png](../imgdoc/sistemak/image_162.png)
+![Imagen image_163.png](../imgdoc/sistemak/image_163.png)
+
+Ondoren WSUS ahalbidetuko duen GPOa sortuko dugu gure ekipoen antolakuntza unitatean:
+
+![WSUS GPO](../imgdoc/sistemak/wsusgpo.png)
+![WSUS GPO](../imgdoc/sistemak/gpo1.png)
+![WSUS GPO](../imgdoc/sistemak/gpo2.png)
+
+
+# WDS 
 
 Ekipo bezeroak sarearen bidez (PXE abiaraztea erabiliz) instalatzeko eta USB edo DVD fisikoez ez arduratzeko, WDS (Servicios de implementación de Windows) rola instalatu da Zerbitzariaren Kudeatzaileko (Server Manager) "Gehitu rolak eta ezaugarriak" morroiaren bidez. Inplementazio-zerbitzaria (Servidor de implementación) eta Garraio-zerbitzaria (Servidor de transporte) osagaiak hautatu dira.
-
-![Imagen image_164.png](../imgdoc/sistemak/image_163.png)
 
 ![Imagen image_165.png](../imgdoc/sistemak/image_164.png)
 
@@ -669,59 +706,67 @@ Ekipo bezeroak sarearen bidez (PXE abiaraztea erabiliz) instalatzeko eta USB edo
 
 ![Imagen image_167.png](../imgdoc/sistemak/image_166.png)
 
+Instalatu ondoren hurrengo urratsak jarraitu ditugu:
+
 ![Imagen image_168.png](../imgdoc/sistemak/image_167.png)
 
 ![Imagen image_169.png](../imgdoc/sistemak/image_168.png)
 
 ![Imagen image_170.png](../imgdoc/sistemak/image_169.png)
 
-Ondoren, iso-a montatu dugu makina birtualean.
-
 ![Imagen image_171.png](../imgdoc/sistemak/image_170.png)
 
-Imágenes de arranque > Agregar imagen de arranque.
+
+Guztia konfiguratu ondoren, Windows 11 ISO bat deskargatu dugu makina birtualean eta hura montatu dugu.
 
 ![Imagen image_172.png](../imgdoc/sistemak/image_171.png)
 
+Imágenes de arranque > Agregar imagen de arranque.
+
+
 ![Imagen image_173.png](../imgdoc/sistemak/image_172.png)
+![Imagen image_174.png](../imgdoc/sistemak/image_173.png)
+
 
 Imágenes de instalación > Agregar grupo de imágenes eta Windows 11 atala sortu dugu.
 
-![Imagen image_174.png](../imgdoc/sistemak/image_173.png)
 
 ![Imagen image_175.png](../imgdoc/sistemak/image_174.png)
-
 ![Imagen image_176.png](../imgdoc/sistemak/image_175.png)
-
-Gure Windows Server-ean DHCP zerbitzua instalatu eta konfiguratu ditugu baita ere:
-
 ![Imagen image_177.png](../imgdoc/sistemak/image_176.png)
-
-![Imagen image_178.png](../imgdoc/sistemak/image_177.png)
+ 
+Guztia abiarazi dugu eta aurrera jarraitu dugu.
 
 Orain makina birtual berri bat sortuko dugu, ISO gabe, disko hutsarekin, 3 CPU, 4GB RAM eta 40 GB espaziorekin (EFI kenduta).
 
-![Imagen image_179.png](../imgdoc/sistemak/image_178.png)
 
 ![Imagen image_180.png](../imgdoc/sistemak/image_179.png)
 
 ![Imagen image_181.png](../imgdoc/sistemak/image_180.png)
 
-Sare opzioa lehenetsi dugu.
-
 ![Imagen image_182.png](../imgdoc/sistemak/image_181.png)
+
+
+Sare opzioa lehenetsi dugu.
 
 ![Imagen image_183.png](../imgdoc/sistemak/image_182.png)
 
+Makinak DHCP-a hartzen du baina ezin dugu instalazioa abiarazi makinak ez baitu artxiboa bilatzen.
+
+![WDS ERROREA](../imgdoc/sistemak/wdserrorea.png)
+
+
+# RDP - URRUNEKO KUDEAKETA
+
 Zerbitzariko rolak eta zerbitzuak urrunetik kudeatzeko aukera gaitzeko, RDP erabili dugu. Gainera, urruneko mahaigaina aktibatu dugu NLArekin (Network Level Authentication): saioa hasi aurretik erabiltzailea eta pasahitza eskatzen ditu, sarbidea seguroagoa bilakatuz.
 
-![Imagen image_184.png](../imgdoc/sistemak/image_183.png)
 
 ![Imagen image_185.png](../imgdoc/sistemak/image_184.png)
+![Imagen image_186.png](../imgdoc/sistemak/image_185.png)
+
 
 Lehenengo bezerotik urruneko mahaigaina erabiliz UDG6 zerbitzarira konektatu gara domeinuko administratzailearekin.
 
-![Imagen image_186.png](../imgdoc/sistemak/image_185.png)
 
 ![Imagen image_187.png](../imgdoc/sistemak/image_186.png)
 
@@ -731,18 +776,18 @@ Lehenengo bezerotik urruneko mahaigaina erabiliz UDG6 zerbitzarira konektatu gar
 
 Gainera, urruneko kontrola erabiliz, erabiltzaile berri bat sortu dugu, beraz, zerbitzaria urrunetik kudeatu daiteke.
 
-![Imagen image_190.png](../imgdoc/sistemak/image_189.png)
-
 ![Imagen image_191.png](../imgdoc/sistemak/image_190.png)
+![Imagen image_192.png](../imgdoc/sistemak/image_191.png)
+
 
 Beste erabiltzaile batekin sartzen saiatu gara, baina baimenik ez duenez errorea eman digu. Domeinuko administratzaileek soilik kudea dezakete zerbitzaria urrunetik.
 
-![Imagen image_192.png](../imgdoc/sistemak/image_191.png)
+![Imagen image_192.png](../imgdoc/sistemak/image_192.png)
+
 
 Urruneko kudeaketa (RDP): Zerbitzarian urruneko mahaigaina aktibatu dugu NLArekin. Bezero makina birtual batetik administratzailearekin konektatuta, zerbitzaria kudeatu daiteke zerbitzarian aurrean egon gabe. Segurua da: NLAak saioa hasi aurretik autentifikazioa eskatzen du eta erabiltzaile arruntek ez dute konektatzeko baimenik
 
 
-![Imagen image_192.png](../imgdoc/sistemak/image_192.png)
 
 
 
